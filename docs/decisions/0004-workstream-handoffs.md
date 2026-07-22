@@ -19,10 +19,15 @@ Use `docs/handoffs/` as a short-lived registry with one handoff per active, bloc
 parked workstream. `docs/handoffs/INDEX.md` lists the live handoffs. Each workstream has a stable,
 descriptive slug, stored internally as `docs/handoffs/<slug>.md`.
 
-The slug is the public identity. The preferred commands are `$handoff <slug>` and `$resume <slug>`;
-callers do not provide the directory or `.md` extension. Bare `$handoff` updates the handoff from which
-the session resumed or derives an unambiguous workstream slug. Bare `$resume` opens the sole active
-handoff and asks for a choice when several are active.
+The slug is the public identity. The preferred commands are `$handoff <slug>`, `$status <slug>`, and
+`$resume <slug>`; callers do not provide the directory or `.md` extension. Bare `$handoff` updates the
+handoff from which the session resumed or derives an unambiguous workstream slug. Bare `$status` and
+`$resume` open the sole active handoff and ask for a choice when several are active.
+
+`$status` is a read-only summary of the selected handoff: the workstream objective, recorded status
+and checkpoint, immediate next actions, blockers, and any decision or prerequisite needed. It does not
+resume the work or claim that linked live state has been refreshed; `$resume` performs that deeper
+reorientation and continuation.
 
 Handoffs contain only the resume delta and links to durable authorities. They do not replace `br`,
 Taskman when available, specifications, decisions, workflows, experiment evidence, or version-control
@@ -36,8 +41,8 @@ Multiple workstreams can pause independently without making resume ambiguous. Th
 rule add small maintenance costs and must be enforced to prevent stale handoffs or a shadow task
 tracker. Resume must refresh live task and workspace state rather than trusting stored snapshots.
 
-The existing personal `handoff` skill must be tightened to this contract, and a complementary
-`resume` skill must be implemented and tested before command behavior can be considered reliable.
+The existing personal `handoff` skill must be tightened to this contract, and complementary `status`
+and `resume` skills must be implemented and tested before command behavior can be considered reliable.
 
 ## Rejected alternatives
 

@@ -17,7 +17,7 @@ global skillset manager, named skill collections, and their agent exposure state
 ## Start here
 
 1. Read [INDEX.md](INDEX.md) for the repository map.
-2. On `$resume [workstream]`, resolve the workstream through
+2. On `$status [workstream]` or `$resume [workstream]`, resolve the workstream through
    [docs/handoffs/INDEX.md](docs/handoffs/INDEX.md) before following its durable references.
 3. Read [docs/INDEX.md](docs/INDEX.md) and follow only the index relevant to the task.
 4. Read [tools/INDEX.md](tools/INDEX.md) before adding or changing executable tooling.

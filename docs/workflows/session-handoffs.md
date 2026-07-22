@@ -16,6 +16,7 @@ Each workstream has a descriptive lowercase kebab-case slug such as `taskman-cli
 
 ```text
 $handoff taskman-cli
+$status taskman-cli
 $resume taskman-cli
 ```
 
@@ -24,9 +25,10 @@ Rules:
 - `$handoff <slug>` creates or updates that workstream.
 - Bare `$handoff` updates the handoff used to start the session; otherwise it derives a meaningful,
   non-colliding slug and reports it.
-- `$resume <slug>` resolves the matching indexed handoff without requiring a path or extension.
-- Bare `$resume` selects the sole active handoff, presents the indexed choices when several exist,
-  and reports that no handoff exists when the index is empty.
+- `$status <slug>` and `$resume <slug>` resolve the matching indexed handoff without requiring a path
+  or extension.
+- Bare `$status` and `$resume` select the sole active handoff, present the indexed choices when
+  several exist, and report that no handoff exists when the index is empty.
 - An explicit slug never silently falls back to a similarly named file.
 
 ## Content contract
@@ -59,6 +61,20 @@ the appropriate issue or document and link it.
 
 Creating a handoff does not automatically commit, push, or alter unrelated task state. If the next
 session will run in another checkout, arrange an explicit version-control handoff separately.
+
+## `$status` procedure
+
+1. Resolve the slug through `docs/handoffs/INDEX.md` using exactly the `$resume` zero/one/many rules.
+2. Read the selected handoff without changing it or continuing the workstream.
+3. Report the workstream objective, recorded status, current phase or checkpoint, immediate next one
+   to three actions, blocker and reason when blocked, and any pending decision or prerequisite.
+4. Include the handoff's updated date and distinguish absent information as unknown rather than
+   inferring it.
+5. Keep the result concise and optionally name the primary durable references needed for context.
+
+`$status` reports the handoff as recorded. It does not refresh `br`, workspace, version-control, or
+external-system state unless the user separately requests verification. Use `$resume` to refresh live
+state and continue work.
 
 ## `$resume` procedure
 

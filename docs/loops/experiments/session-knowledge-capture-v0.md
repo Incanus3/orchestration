@@ -89,7 +89,7 @@ For each session, record:
 - **Context selection:** Used the session lifecycle, persistence policy, current personal handoff skill, and one comparison skill rather than scanning unrelated resources.
 - **Avoidable human interruptions:** One useful correction established that callers use a workstream slug, not a repository path or extension.
 - **Delegation collision or rework:** None; the decision, workflow, indexes, and first handoff were tightly coupled.
-- **Knowledge initially at risk:** The directory-versus-file rationale, slug-resolution contract, ambiguity behavior, cleanup rule, and required `resume` counterpart.
+- **Knowledge initially at risk:** The directory-versus-file rationale, slug-resolution contract, ambiguity behavior, cleanup rule, and required `status` and `resume` counterparts.
 - **Index or routing repair:** Added a dedicated operational index and made resume navigation explicit from root guidance.
 - **Remaining uncertainty:** The global skills and command-resolution behavior still need implementation and fresh-session tests.
 

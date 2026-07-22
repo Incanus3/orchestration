@@ -6,8 +6,9 @@
 
 ## Objective
 
-Finish the accepted workstream-scoped handoff mechanism so `$handoff [slug]` and `$resume [slug]`
-can pause and continue agent work without duplicating durable knowledge or task state.
+Finish the accepted workstream-scoped mechanism so `$handoff [slug]`, `$status [slug]`, and
+`$resume [slug]` can pause, inspect, and continue agent work without duplicating durable knowledge or
+task state.
 
 ## Durable references
 
@@ -15,13 +16,15 @@ can pause and continue agent work without duplicating durable knowledge or task 
 - [Session handoff workflow](../workflows/session-handoffs.md) owns naming, content, resolution, and cleanup behavior.
 - `orch-implement-handoff-resume-j4i` tracks the remaining implementation and validation work.
 - The existing implementation baseline is
-  `~/.agents/skillsets/personal/skills/handoff/SKILL.md`; no `resume` skill exists there yet.
+  `~/.agents/skillsets/personal/skills/handoff/SKILL.md`; no `status` or `resume` skill exists there yet.
 
 ## Current checkpoint
 
 - Jakub accepted `docs/handoffs/` with one file per workstream and an active index.
-- The workstream slug is the public identity: prefer `$handoff taskman-cli` and
-  `$resume taskman-cli`; users do not supply `docs/handoffs/` or `.md`.
+- The workstream slug is the public identity: prefer `$handoff taskman-cli`, `$status taskman-cli`,
+  and `$resume taskman-cli`; users do not supply `docs/handoffs/` or `.md`.
+- `$status` uses the same zero/one/many selection rules as `$resume`, reports the recorded objective,
+  checkpoint, next steps, blockers, and prerequisites, and does not continue the workstream.
 - Bare-command behavior, operational-versus-durable boundaries, and deletion-on-completion are
   documented in the workflow.
 - Repository guidance, indexes, persistence routing, and the session experiment now include handoffs.
@@ -31,8 +34,9 @@ can pause and continue agent work without duplicating durable knowledge or task 
 
 1. Obtain explicit authorization to modify `~/.agents` for implementation.
 2. Update the personal `handoff` skill to follow decision 0004 and the workflow.
-3. Create the complementary manually invoked `resume` skill.
-4. Test named create/update/resume, bare zero/one/many resolution, stale-state refresh, and cleanup.
+3. Create the complementary manually invoked `status` and `resume` skills.
+4. Test named create/update/status/resume, bare zero/one/many resolution, status formatting,
+   stale-state refresh during resume, and cleanup.
 5. Record evidence in the `br` issue and experiment, then delete this handoff if the workstream is complete.
 
 ## Constraints and cautions
