@@ -5,6 +5,7 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## Near term
 
+- Map the full `orca` CLI command surface and capability groups, especially the shared terminal/agent model, agent-session lifecycle and interaction, and structured human-to-agent or agent-to-agent orchestration.
 - Define the minimum Taskman CLI contract needed for agent-safe management of projects, lists, and tasks before treating Taskman as an operational system of record.
 - Define the minimal metadata connecting a Taskman task, one or more `br` issues, and an Orca workspace without duplicating their state.
 - Evaluate useful `br` issue types, labels, gates, and evidence templates for this repository.
