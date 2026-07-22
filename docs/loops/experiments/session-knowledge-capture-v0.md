@@ -1,6 +1,6 @@
 # Session knowledge capture v0
 
-**Status:** Running  
+**Status:** Trial complete; awaiting human decision  
 **Contract:** [session knowledge-capture loop](../contracts/session-knowledge-capture.md)
 
 ## Hypothesis
@@ -51,6 +51,7 @@ For each session, record:
 | 1 | Map the Agents repository and skillset resources | `AGENTS.md` → systems index and authority decision → `~/.agents/AGENTS.md`/README → installed CLI and collection guide | Added the fifth external-system profile and boundary | Initial draft mixed durable capability knowledge with live state; human review established an explicit runtime-state boundary. |
 | 2 | Correct Taskman's operational boundary and integration direction | `AGENTS.md` → Taskman system profile → foundation routing and authority decision → relevant research backlog and `br` issue | Reconciled intended authority with current unusable implementation | Human-provided implementation facts showed that prior wording could route agents to a system that cannot yet manage real tasks. |
 | 3 | Design resumable workstream handoffs | `AGENTS.md` → session lifecycle and persistence policy → existing handoff skill → accepted decision and workflow → active handoff | Added indexed short-lived resume state without changing durable authority | Human review rejected full-path command syntax; workstream slugs are now the public interface. |
+| 4 | Implement and forward-test workstream handoff commands | `AGENTS.md` → handoff index and checkpoint → decision and workflow → `br` issue → `~/.agents` guidance and skill baseline | Passed implementation, independent review, and isolated command tests | Validation caught malformed frontmatter; independent review found two wording ambiguities, both repaired. The five-run trial now requires a human retain, revise, automate, or reject decision. |
 
 ### Run 0 evidence
 
@@ -92,6 +93,28 @@ For each session, record:
 - **Knowledge initially at risk:** The directory-versus-file rationale, slug-resolution contract, ambiguity behavior, cleanup rule, and required `status` and `resume` counterparts.
 - **Index or routing repair:** Added a dedicated operational index and made resume navigation explicit from root guidance.
 - **Remaining uncertainty:** The global skills and command-resolution behavior still need implementation and fresh-session tests.
+
+### Run 4 evidence
+
+- **Authority and routing:** Kept the accepted workflow and experiment evidence in this repository,
+  implementation in the global personal skillset, execution state in `br`, and short-lived recovery
+  state in the indexed handoff.
+- **Context selection:** Resolved the named handoff through its index, followed only its decision,
+  workflow, issue, and personal-skill references, then refreshed live task and workspace state.
+- **Avoidable human interruptions:** None; the explicit `$resume handoff-system` request satisfied the
+  recorded implementation gate, and no additional discoverable context was requested from Jakub.
+- **Delegation collision or rework:** No collision; the independent verifier was read-only and each
+  forward-test writer used a separate temporary fixture.
+- **Knowledge initially at risk:** Resume must update only the stale owner instead of mutating durable
+  state to match a stale handoff, and handoffs should preserve material skill requirements. Both are
+  now explicit in the skills.
+- **Index or routing repair:** Added manually invoked `status` and `resume` skills to the already
+  exposed personal collection; completed-handoff cleanup removes the operational index entry.
+- **Verification:** All three skills passed structural validation. Isolated tests covered named
+  create, update, status, and resume; bare zero, one, and many selection for status and resume;
+  unknown status fields; stale-state refresh; and completion cleanup.
+- **Remaining uncertainty:** The trial has reached five runs. Retaining, revising, partly automating,
+  or rejecting the formal loop remains an explicit human decision.
 
 ## Decision after trial
 

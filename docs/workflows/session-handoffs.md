@@ -18,6 +18,7 @@ Each workstream has a descriptive lowercase kebab-case slug such as `taskman-cli
 $handoff taskman-cli
 $status taskman-cli
 $resume taskman-cli
+$workstreams
 ```
 
 Rules:
@@ -29,6 +30,8 @@ Rules:
   or extension.
 - Bare `$status` and `$resume` select the sole active handoff, present the indexed choices when
   several exist, and report that no handoff exists when the index is empty.
+- `$workstreams` lists the current handoff-backed and repository-local workstreams without selecting
+  or continuing one.
 - An explicit slug never silently falls back to a similarly named file.
 
 ## Content contract
@@ -75,6 +78,43 @@ session will run in another checkout, arrange an explicit version-control handof
 `$status` reports the handoff as recorded. It does not refresh `br`, workspace, version-control, or
 external-system state unless the user separately requests verification. Use `$resume` to refresh live
 state and continue work.
+
+## `$workstreams` procedure
+
+1. Read `docs/handoffs/INDEX.md`, every indexed handoff, live `br` in-progress work, blocked work,
+   and `br ready --json`. Do not mutate handoffs or task state.
+2. Merge a handoff with the `br` issue it references. Show one workstream line rather than duplicate
+   handoff and bead entries.
+3. Normalize state to exactly one value:
+   - `blocked`: a blocked handoff or included bead with a current blocker;
+   - `parked`: an intentionally parked handoff;
+   - `in-progress`: an active handoff or an in-progress bead;
+   - `pending`: a ready, unstarted bead selected for the overview.
+   Apply that precedence in the listed order so a live blocker cannot be mislabeled as in progress.
+4. Show all handoff-backed workstreams and all additional in-progress beads. Never truncate them.
+5. Count the normalized `in-progress` entries. When there are five or more, show no pending beads.
+   Otherwise, add the highest-priority deduplicated pending beads until the overview contains eight
+   workstream lines. Do not impose a separate pending-bead cap.
+6. Format each entry on one line when practical:
+
+   ```text
+   [parked · P1] session-capture-v0 — Decide the completed five-run capture trial. Next: choose retain, revise, automate, or reject.
+   ```
+
+   Keep priority inside the brackets and omit it when no linked bead supplies one. Use the handoff
+   slug for a merged workstream and the bead ID for a bead-only workstream.
+7. Derive the description from the handoff objective or bead title. Derive `Next:` from the first
+   explicit handoff next action or current bead evidence; report `Next: unknown` rather than inventing
+   an action.
+8. Order non-pending workstreams before pending ones, with `in-progress`, `blocked`, then `parked`
+   inside the non-pending group. Order pending beads by priority and preserve a stable order for ties.
+9. When eligible pending beads were omitted, report how many. If no entries exist, report that no
+   current or ready workstreams exist.
+
+The four state labels describe workstream state rather than storage source. If a handoff and its
+linked bead conflict materially, keep the entry read-only, use the normalized live state, and append
+a concise warning instead of inventing a fifth normal state. A parked handoff linked to an otherwise
+ready bead is not a conflict by itself because focus and task readiness describe different scopes.
 
 ## `$resume` procedure
 
