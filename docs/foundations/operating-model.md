@@ -2,12 +2,14 @@
 
 ## Control-plane role
 
-This repository connects four external layers without replacing them:
+This repository connects five external layers without replacing them:
 
 1. Notes supplies source material and exploratory knowledge.
 2. Taskman owns high-level commitments and human-controlled task state.
 3. `br` owns bounded repository execution tasks and their dependency graph.
 4. Orca owns project workspaces, terminals, browsers, agents, and runtime orchestration.
+5. The Agents repository owns the global skillset manager, named reusable skill collections, and
+   their activation or projection into agent environments.
 
 The repository owns the durable explanation of how those layers should work together. The accepted
 boundary is recorded in [decision 0002](../decisions/0002-system-of-record-boundaries.md).

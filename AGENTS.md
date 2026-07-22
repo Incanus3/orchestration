@@ -10,7 +10,8 @@ It does not replace the systems it coordinates. The short boundary summary below
 [decision 0002](docs/decisions/0002-system-of-record-boundaries.md) is canonical for authority, and
 the indexed system profiles own current operational detail. Notes remains the source library,
 Taskman owns high-level commitments, `br` owns repository-local execution tasks, and Orca owns
-workspaces and agent runtime orchestration.
+workspaces and agent runtime orchestration. The Agents repository owns the global skillset manager,
+named skill collections, and their agent exposure state.
 
 ## Start here
 

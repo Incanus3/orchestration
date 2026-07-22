@@ -48,6 +48,7 @@ For each session, record:
 | Run | Task | Context path | Result | Friction or repair |
 | --- | --- | --- | --- | --- |
 | 0 | Fresh-context foundation orientation | `AGENTS.md` → hierarchical indexes → scoped system/foundation/workflow/loop/decision docs → relevant `br` issue | Passed core routing; repairs applied | Clarified `br` discovery threshold, material/consequential terms, time-horizon routing, naming, dated snapshots, and provisional-vs-validated status. |
+| 1 | Map the Agents repository and skillset resources | `AGENTS.md` → systems index and authority decision → `~/.agents/AGENTS.md`/README → installed CLI and collection guide | Added the fifth external-system profile and boundary | Initial draft mixed durable capability knowledge with live state; human review established an explicit runtime-state boundary. |
 
 ### Run 0 evidence
 
@@ -58,6 +59,17 @@ For each session, record:
 - **Knowledge initially at risk:** Ambiguities around thresholds, source-review status, canonical precedence, rollback ownership, and provisional versus validated practice were surfaced and persisted here or in canonical documents.
 - **Index or routing repair:** Added naming/admission rules, generated-state exceptions, and the root `.gitignore` entry; clarified when `br` discovery applies.
 - **Remaining uncertainty:** One orientation baseline is not evidence that the workflow reduces friction across materially different sessions.
+
+### Run 1 evidence
+
+- **Authority and routing:** Added `~/.agents` as authority for the manager, collections, locks, activation, and exposure state; retained this repository as authority for cross-system selection guidance.
+- **Context selection:** Used the systems index, authority decision, external repository guidance, current CLI help, and collection comparison; ignored generated history and caches.
+- **Avoidable human interruptions:** None; the requested source and desired destination were explicit.
+- **Delegation collision or rework:** None; the task was small, serial, and read-only outside this repository, so no delegation was warranted.
+- **Knowledge initially at risk:** The distinction between selecting one active collection and exposing multiple collections to an agent, plus the intended roles of the named skillset resources.
+- **Index or routing repair:** Added the system profile and index entry; updated the root summary, operating model, persistence routing, authority decision, and source map.
+- **Human correction:** Active sets, projections, exact counts, and diagnostic health are live data owned by `~/.agents`; the initial persisted snapshot was removed and replaced with query-at-use guidance.
+- **Remaining uncertainty:** The task-to-skillset selection guidance has not yet been evaluated through repeated use.
 
 ## Decision after trial
 

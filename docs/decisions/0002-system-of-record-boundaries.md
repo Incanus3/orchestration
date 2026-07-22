@@ -6,9 +6,9 @@
 ## Context
 
 The working system includes a general Notes repository, the developing Taskman application, the
-local `br` task tracker, Orca, and this repository. Without explicit boundaries, agents may duplicate
-state, update the wrong system, infer nonexistent synchronization, or treat runtime events as task
-completion.
+local `br` task tracker, Orca, the Agents repository at `~/.agents`, and this repository. Without
+explicit boundaries, agents may duplicate state, update the wrong system, infer nonexistent
+synchronization, or treat runtime events as task completion.
 
 ## Decision
 
@@ -17,6 +17,8 @@ completion.
 - **Taskman** owns high-level projects, commitments, relationships, human priority, and human-controlled lifecycle.
 - **`br`** owns bounded repository execution tasks, dependencies, claims, status, and completion evidence.
 - **Orca** owns live project/workspace topology, terminals, browsers, agents, orchestration, and scheduled runtime behavior.
+- **The Agents repository** owns the `skillset` implementation, named reusable skill collections,
+  upstream lock metadata, activation aliases, and Codex or Claude Code exposure registrations.
 
 Cross-system links should reference stable identifiers and avoid copying mutable state. No system may
 automatically mark another system's work complete until synchronization semantics, failure recovery,

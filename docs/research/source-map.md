@@ -9,6 +9,8 @@
 - `~/Projects/elixir/taskman/docs/planning/roadmap.md` — Current Taskman maturity and delivery direction as of 2026-07-19.
 - `br capabilities --format json` and `br robot-docs guide` — Current installed `br` contracts, safe entry points, and machine-output behavior.
 - `orca agent-context --json`, runtime status, and current worktree state — Current Orca command surface and live capability evidence.
+- `~/.agents/README.md` and `skillset --help` — Current `skillset` lifecycle, projection model, and safety behavior.
+- `~/.agents/docs/guides/skillset-comparison.md` — Existing qualitative comparison of the Obra, Osmani, and Pocock collections.
 
 ## Candidate inventories inspected but not reviewed
 

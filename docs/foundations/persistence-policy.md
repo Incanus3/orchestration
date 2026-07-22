@@ -21,6 +21,7 @@ and what should happen next.
 | Long-running or real-world commitment | Taskman task |
 | Raw reference or exploratory personal note | `~/Notes`, normally linked rather than copied |
 | Runtime workspace, terminal, or agent state | Orca |
+| Global skillset tool, collection, lock, activation, or agent-projection state | `~/.agents` |
 
 Short-horizon work is bounded to this repository and expected to complete within one session or a
 small sequence of sessions. A high-level commitment represents an outcome that remains meaningful
