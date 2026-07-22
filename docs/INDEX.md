@@ -6,3 +6,4 @@
 - [loops/](loops/INDEX.md) — Repeatable agent-loop contracts and their experiments; read when testing or automating recurrence.
 - [research/](research/INDEX.md) — Source map and unresolved investigation backlog; read when grounding a proposal or choosing research work.
 - [decisions/](decisions/INDEX.md) — Accepted architectural and process decisions with rationale; read before revisiting settled structure.
+- [handoffs/](handoffs/INDEX.md) — Short-lived per-workstream resume state; use only to continue active, blocked, or parked work without duplicating durable sources.

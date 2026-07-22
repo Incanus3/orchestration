@@ -17,6 +17,7 @@ and what should happen next.
 | Bounded trial and measured result | `docs/loops/experiments/` |
 | Accepted structural or process choice | `docs/decisions/` |
 | Source synthesis or unresolved question | `docs/research/` |
+| Short-lived workstream resume state | `docs/handoffs/<workstream>.md` |
 | Short-horizon executable work | Repository-local `br` issue |
 | Long-running or real-world commitment | Taskman task once operational; currently identify it for human routing |
 | Raw reference or exploratory personal note | `~/Notes`, normally linked rather than copied |
@@ -50,9 +51,10 @@ Before declaring material work complete:
 2. Record a decision if accepted direction or ownership changed.
 3. Update every affected parent `INDEX.md`.
 4. Create or update `br` issues for bounded follow-up work and dependencies.
-5. Identify any Taskman-level commitment without silently creating one unless authorized.
-6. Record verification evidence and unresolved uncertainty.
-7. Summarize the outcome, not the conversation.
+5. Update a workstream handoff when work will continue; remove it when the workstream is complete.
+6. Identify any Taskman-level commitment without silently creating one unless authorized.
+7. Record verification evidence and unresolved uncertainty.
+8. Summarize the outcome, not the conversation.
 
 If nothing durable was learned, it is valid to make no documentation change.
 

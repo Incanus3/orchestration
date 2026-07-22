@@ -50,6 +50,7 @@ For each session, record:
 | 0 | Fresh-context foundation orientation | `AGENTS.md` → hierarchical indexes → scoped system/foundation/workflow/loop/decision docs → relevant `br` issue | Passed core routing; repairs applied | Clarified `br` discovery threshold, material/consequential terms, time-horizon routing, naming, dated snapshots, and provisional-vs-validated status. |
 | 1 | Map the Agents repository and skillset resources | `AGENTS.md` → systems index and authority decision → `~/.agents/AGENTS.md`/README → installed CLI and collection guide | Added the fifth external-system profile and boundary | Initial draft mixed durable capability knowledge with live state; human review established an explicit runtime-state boundary. |
 | 2 | Correct Taskman's operational boundary and integration direction | `AGENTS.md` → Taskman system profile → foundation routing and authority decision → relevant research backlog and `br` issue | Reconciled intended authority with current unusable implementation | Human-provided implementation facts showed that prior wording could route agents to a system that cannot yet manage real tasks. |
+| 3 | Design resumable workstream handoffs | `AGENTS.md` → session lifecycle and persistence policy → existing handoff skill → accepted decision and workflow → active handoff | Added indexed short-lived resume state without changing durable authority | Human review rejected full-path command syntax; workstream slugs are now the public interface. |
 
 ### Run 0 evidence
 
@@ -81,6 +82,16 @@ For each session, record:
 - **Knowledge initially at risk:** The implemented feature boundary, the provisional Auggie ACP choice, likely Orca replacement, and the need for an agent-facing CLI.
 - **Index or routing repair:** Prevented agents from attempting Taskman writes, browser automation, or direct database access before a supported interface exists.
 - **Remaining uncertainty:** The first CLI contract and the future Orca integration boundary still require design and implementation in the Taskman project.
+
+### Run 3 evidence
+
+- **Authority and routing:** Kept durable knowledge and task state in canonical documents and `br`; introduced handoffs only for short-lived resume bookkeeping.
+- **Context selection:** Used the session lifecycle, persistence policy, current personal handoff skill, and one comparison skill rather than scanning unrelated resources.
+- **Avoidable human interruptions:** One useful correction established that callers use a workstream slug, not a repository path or extension.
+- **Delegation collision or rework:** None; the decision, workflow, indexes, and first handoff were tightly coupled.
+- **Knowledge initially at risk:** The directory-versus-file rationale, slug-resolution contract, ambiguity behavior, cleanup rule, and required `resume` counterpart.
+- **Index or routing repair:** Added a dedicated operational index and made resume navigation explicit from root guidance.
+- **Remaining uncertainty:** The global skills and command-resolution behavior still need implementation and fresh-session tests.
 
 ## Decision after trial
 

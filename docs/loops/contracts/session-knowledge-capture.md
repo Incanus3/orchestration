@@ -22,7 +22,7 @@ effective and stable enough to retain or partly automate; it is not yet a valida
 | Executor | Main agent or delegated bounded worker. |
 | Verifier | Proportional self-check for ordinary material artifacts; fresh or independent review for consequential work; deterministic checks where available. |
 | Evidence required | Acceptance-criteria mapping, check results, indexed durable changes, and explicit uncertainty. |
-| State/memory | Canonical repository docs, `br` issues, version-control state, and Orca runtime state for active execution. |
+| State/memory | Canonical repository docs, `br` issues, short-lived indexed workstream handoffs, version-control state, and Orca runtime state for active execution. |
 | Stop condition | Requested outcome verified, durable knowledge routed, indexes current, and follow-ups captured. |
 | Retry/budget limits | No blind retries; after two equivalent failures, diagnose or escalate before another attempt. |
 | Human checkpoint | Intent, priorities, scope expansion, irreversible/external action, residual risk, and practice promotion. |

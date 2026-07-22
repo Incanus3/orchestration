@@ -17,9 +17,11 @@ global skillset manager, named skill collections, and their agent exposure state
 ## Start here
 
 1. Read [INDEX.md](INDEX.md) for the repository map.
-2. Read [docs/INDEX.md](docs/INDEX.md) and follow only the index relevant to the task.
-3. Read [tools/INDEX.md](tools/INDEX.md) before adding or changing executable tooling.
-4. When the request may relate to tracked work, inspect `br ready --json` and the relevant issue.
+2. On `$resume [workstream]`, resolve the workstream through
+   [docs/handoffs/INDEX.md](docs/handoffs/INDEX.md) before following its durable references.
+3. Read [docs/INDEX.md](docs/INDEX.md) and follow only the index relevant to the task.
+4. Read [tools/INDEX.md](tools/INDEX.md) before adding or changing executable tooling.
+5. When the request may relate to tracked work, inspect `br ready --json` and the relevant issue.
 
 Do not load the whole knowledge base by default. Follow indexes to the smallest sufficient context.
 
@@ -36,6 +38,8 @@ a change to canonical practice. Use these meanings when applying persistence and
 ## Persistence and navigation
 
 - Persist durable findings and decisions in their canonical documents; do not copy chat transcripts.
+- Keep short-lived resume state in `docs/handoffs/`; treat it as an operational delta, not durable
+  authority, and remove it when the workstream finishes.
 - Route follow-up work to `br`; identify higher-level or long-running commitments as Taskman-level,
   but do not write them to Taskman until its system profile records a usable interface.
 - Update a curated content directory's `INDEX.md` whenever its files or child directories change;

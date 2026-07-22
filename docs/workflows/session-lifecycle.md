@@ -11,11 +11,13 @@ context disappears.
 ## 1. Orient
 
 1. Read root `AGENTS.md` and `INDEX.md`.
-2. Follow only the documentation indexes relevant to the request.
-3. Inspect `br ready --json` and open the relevant issue when the work is already tracked.
-4. Inspect the current workspace and version-control state before editing; distinguish pre-existing
+2. When resuming, resolve the named workstream through the
+   [handoff workflow](session-handoffs.md) and follow its durable references.
+3. Follow only the documentation indexes relevant to the request.
+4. Inspect `br ready --json` and open the relevant issue when the work is already tracked.
+5. Inspect the current workspace and version-control state before editing; distinguish pre-existing
    or user-owned changes from changes attributable to this task.
-5. State the intended outcome, material assumptions, human gates, and required evidence.
+6. State the intended outcome, material assumptions, human gates, and required evidence.
 
 ## 2. Bound the work
 
@@ -47,14 +49,15 @@ Follow [the persistence policy](../foundations/persistence-policy.md):
 1. update canonical knowledge and decisions;
 2. update affected indexes;
 3. update or create `br` follow-ups and dependency state;
-4. record evidence and uncertainty;
-5. summarize the achieved outcome and remaining next actions.
+4. update the active handoff when work remains, or remove it when the workstream completes;
+5. record evidence and uncertainty;
+6. summarize the achieved outcome and remaining next actions.
 
 Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
 defined for it.
 
 ## Recovery after interruption
 
-A resumed agent should be able to recover from the current `br` issue, relevant canonical documents,
-workspace status, and version-control state. If those are insufficient, repair the missing persistence
-mechanism as part of closeout rather than relying on the prior conversation.
+A resumed agent should be able to recover from the named handoff, its durable references, the current
+`br` issue, and freshly inspected workspace and version-control state. If those are insufficient,
+repair the missing persistence mechanism as part of closeout rather than relying on the prior conversation.
