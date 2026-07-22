@@ -133,6 +133,13 @@ original operator as the permanent gatekeeper. [Decision 0006](../../decisions/0
 now requires role-based language throughout authored guidance and adds a closeout check for personal
 identifiers. This is another post-run repair rather than an additional qualifying run.
 
+Cross-repository closeout then revealed that new work had been pushed to a stale local branch whose
+remote branch and review were already merged and deleted. The push accidentally recreated the old
+remote branch. Decision 0005 now also requires refreshing the target, remote branches, and review
+state before selecting and publishing a purpose-named or confirmed-open branch. The affected commits
+were preserved on correctly scoped branches and the obsolete remote branch was removed. This is a
+third post-run closeout repair, not an additional qualifying run.
+
 ## Decision after trial
 
 After three to five runs, record the outcome in `docs/decisions/`: retain manually, revise and rerun,

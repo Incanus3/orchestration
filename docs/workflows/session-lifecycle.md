@@ -53,10 +53,12 @@ Follow [the persistence policy](../foundations/persistence-policy.md):
 5. record evidence and uncertainty;
 6. check modified authored artifacts for person-specific language and express authority through the
    roles defined by [decision 0006](../decisions/0006-person-agnostic-guidance.md);
-7. commit and push ready work on a reviewable branch, report whether it is ready to land, and leave
+7. refresh the target plus remote branch and review state, then choose a new purpose-named branch or
+   confirm that an existing open branch is appropriate;
+8. commit and push ready work on the reviewable branch, report whether it is ready to land, and leave
    the target branch unchanged unless the repository operator explicitly requests landing or an
    accepted repository auto-land policy authorizes it;
-8. summarize the achieved outcome and remaining next actions.
+9. summarize the achieved outcome and remaining next actions.
 
 Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
 defined for it. Treat technical readiness and authority to update shared target branches as separate
