@@ -4,3 +4,4 @@
 - [0002-system-of-record-boundaries.md](0002-system-of-record-boundaries.md) — Assigns authority among this repository, Notes, Taskman, `br`, and Orca; read before designing integrations or persistence.
 - [0003-provisional-session-protocol.md](0003-provisional-session-protocol.md) — Adopts the initial session and persistence workflow provisionally while its formal loop is tested; read when interpreting current versus validated practice.
 - [0004-workstream-handoffs.md](0004-workstream-handoffs.md) — Chooses indexed, workstream-scoped handoffs with slug-based handoff, status, and resume commands; read before changing resume-state storage or resolution.
+- [0005-explicit-branch-landing.md](0005-explicit-branch-landing.md) — Separates branch readiness from landing authorization and requires an explicit request or auto-land policy before updating the target branch; read during version-control closeout.

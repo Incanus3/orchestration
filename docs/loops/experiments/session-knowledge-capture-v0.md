@@ -116,6 +116,16 @@ For each session, record:
 - **Remaining uncertainty:** The trial has reached five runs. Retaining, revising, partly automating,
   or rejecting the formal loop remains an explicit human decision.
 
+### Post-run closeout learning
+
+After Run 4, comparison with the preceding workstreams showed that several technically ready branches
+had been landed automatically, while the final branch remained open after an explicit instruction to
+commit and push. Human review established that the earlier landings conflated readiness with
+authorization. [Decision 0005](../../decisions/0005-explicit-branch-landing.md) now requires agents to
+commit and push ready branches, report landability, and update the target branch only after an
+explicit request or under an accepted repository auto-land policy. This is additional closeout
+evidence from the completed trial, not a sixth qualifying run.
+
 ## Decision after trial
 
 After three to five runs, record the outcome in `docs/decisions/`: retain manually, revise and rerun,

@@ -51,10 +51,14 @@ Follow [the persistence policy](../foundations/persistence-policy.md):
 3. update or create `br` follow-ups and dependency state;
 4. update the active handoff when work remains, or remove it when the workstream completes;
 5. record evidence and uncertainty;
-6. summarize the achieved outcome and remaining next actions.
+6. commit and push ready work on a reviewable branch, report whether it is ready to land, and leave
+   the target branch unchanged unless Jakub explicitly requests landing or an accepted repository
+   auto-land policy authorizes it;
+7. summarize the achieved outcome and remaining next actions.
 
 Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
-defined for it.
+defined for it. Treat technical readiness and authority to update shared target branches as separate
+questions, as required by [decision 0005](../decisions/0005-explicit-branch-landing.md).
 
 ## Recovery after interruption
 
