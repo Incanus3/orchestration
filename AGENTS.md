@@ -1,0 +1,70 @@
+# Repository guidance
+
+## Purpose
+
+This repository is the control plane for improving Jakub's human-agent working system. It curates
+knowledge about the surrounding tools, defines workflows and loop contracts, records decisions and
+experiments, and may own reusable skills, scripts, plugins, templates, and evaluators.
+
+It does not replace the systems it coordinates. The short boundary summary below routes work;
+[decision 0002](docs/decisions/0002-system-of-record-boundaries.md) is canonical for authority, and
+the indexed system profiles own current operational detail. Notes remains the source library,
+Taskman owns high-level commitments, `br` owns repository-local execution tasks, and Orca owns
+workspaces and agent runtime orchestration.
+
+## Start here
+
+1. Read [INDEX.md](INDEX.md) for the repository map.
+2. Read [docs/INDEX.md](docs/INDEX.md) and follow only the index relevant to the task.
+3. Read [tools/INDEX.md](tools/INDEX.md) before adding or changing executable tooling.
+4. When the request may relate to tracked work, inspect `br ready --json` and the relevant issue.
+
+Do not load the whole knowledge base by default. Follow indexes to the smallest sufficient context.
+
+## Supported work
+
+Agents may inventory and synthesize resources, document systems, design and test workflows, record
+decisions, run bounded experiments, implement repository-owned tools, and evaluate proposed process
+changes. Keep facts, proposals, experiments, and accepted practices clearly distinguished.
+
+A **material session** creates or changes durable artifacts, decisions, task state, or multi-step
+work. **Consequential work** can cause meaningful rework, external effects, security or data risk, or
+a change to canonical practice. Use these meanings when applying persistence and verification rules.
+
+## Persistence and navigation
+
+- Persist durable findings and decisions in their canonical documents; do not copy chat transcripts.
+- Route follow-up work to `br`; reserve Taskman for higher-level or long-running commitments.
+- Update a curated content directory's `INDEX.md` whenever its files or child directories change;
+  generated operational state such as `.git/`, `.beads/`, and `.doctor/` is exempt.
+- Keep index entries to one grep-friendly line: link, purpose, and when to use it.
+- Prefer updating an existing canonical document over creating a competing one.
+- Mark superseded guidance explicitly and preserve important rationale in a decision record.
+- Follow [docs/foundations/persistence-policy.md](docs/foundations/persistence-policy.md) at session closeout.
+
+## Delegation and human control
+
+- Delegate bounded, independent work with a clear output, allowed actions, and acceptance criteria.
+- Give each writable artifact one owner; isolate concurrent implementation work when collision is possible.
+- For consequential work, separate the maker from the verifier and require artifact-based evidence.
+- Keep Jakub in control of priorities, scope expansions, irreversible or external actions, and promotion
+  of experimental workflows into canonical practice.
+- Escalate uncertainty that changes intent or blast radius; do not silently choose on the user's behalf.
+
+See [docs/workflows/delegation-and-verification.md](docs/workflows/delegation-and-verification.md).
+
+## Work tracking and version control
+
+- Use the repository-local `br` workspace for session-scale tasks, dependencies, and evidence.
+- Run `br robot-docs guide` when detailed or current CLI procedure is needed.
+- Before the first version-control operation, run `but status --format json`. If it identifies a
+  workspace, use `but` for version-control operations. Otherwise use Jujutsu when `.jj/` exists,
+  and Git only as the fallback.
+- Do not create internal-tool-named documentation paths. Put project design specifications under
+  `docs/specs/` if that category is introduced.
+
+## Environment guidance
+
+- When working inside Orca, prefer its embedded browser for browser inspection and interaction.
+- Prefer `gpt-5.6-sol` for planning and `gpt-5.6-terra` for implementation. Prompt once at a phase
+  transition when the active model differs; an explicit user choice overrides the preference.

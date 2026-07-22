@@ -1,0 +1,5 @@
+# Decisions index
+
+- [0001-information-architecture.md](0001-information-architecture.md) — Establishes hierarchical one-line indexes and role-based documentation categories; read before restructuring the repository.
+- [0002-system-of-record-boundaries.md](0002-system-of-record-boundaries.md) — Assigns authority among this repository, Notes, Taskman, `br`, and Orca; read before designing integrations or persistence.
+- [0003-provisional-session-protocol.md](0003-provisional-session-protocol.md) — Adopts the initial session and persistence workflow provisionally while its formal loop is tested; read when interpreting current versus validated practice.

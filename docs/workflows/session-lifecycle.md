@@ -1,0 +1,60 @@
+# Session lifecycle
+
+**Status:** Provisional current workflow during the [v0 trial](../loops/experiments/session-knowledge-capture-v0.md)  
+**Decision:** [0003: Provisional session protocol](../decisions/0003-provisional-session-protocol.md)
+
+## Purpose
+
+Make each session easy to start, appropriately supervised while running, and durable after its chat
+context disappears.
+
+## 1. Orient
+
+1. Read root `AGENTS.md` and `INDEX.md`.
+2. Follow only the documentation indexes relevant to the request.
+3. Inspect `br ready --json` and open the relevant issue when the work is already tracked.
+4. Inspect the current workspace and version-control state before editing; distinguish pre-existing
+   or user-owned changes from changes attributable to this task.
+5. State the intended outcome, material assumptions, human gates, and required evidence.
+
+## 2. Bound the work
+
+Create or refine a `br` issue when work spans meaningful steps, dependencies, or sessions. A good
+handoff identifies the output, acceptance criteria, relevant context, permitted writes, forbidden
+actions, verification, and escalation rule.
+
+Choose the least autonomous mode that avoids unnecessary interruption. Do not delegate work that is
+serial, tightly coupled, or cheaper to complete directly.
+
+## 3. Execute and coordinate
+
+- Delegate independent questions or isolated implementations when parallelism pays for its coordination.
+- Give each writable artifact exactly one owner.
+- Keep Jakub informed at meaningful checkpoints, decisions, blockers, and scope changes.
+- Persist important intermediate state when losing it would make recovery expensive.
+- Treat unexpected results as evidence; do not smooth them into a success narrative.
+
+## 4. Verify
+
+Map evidence to the acceptance criteria. Run deterministic checks where possible. For consequential
+work, use a fresh or independent verifier that inspects the artifact rather than the maker's rationale.
+The verifier must be allowed to reject completion.
+
+## 5. Close out
+
+Follow [the persistence policy](../foundations/persistence-policy.md):
+
+1. update canonical knowledge and decisions;
+2. update affected indexes;
+3. update or create `br` follow-ups and dependency state;
+4. record evidence and uncertainty;
+5. summarize the achieved outcome and remaining next actions.
+
+Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
+defined for it.
+
+## Recovery after interruption
+
+A resumed agent should be able to recover from the current `br` issue, relevant canonical documents,
+workspace status, and version-control state. If those are insufficient, repair the missing persistence
+mechanism as part of closeout rather than relying on the prior conversation.

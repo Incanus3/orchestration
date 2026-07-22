@@ -1,0 +1,8 @@
+# Documentation index
+
+- [foundations/](foundations/INDEX.md) — Purpose, principles, operating model, and persistence rules; read before changing how the repository works.
+- [systems/](systems/INDEX.md) — Roles and authority boundaries for Notes, Taskman, `br`, and Orca; read when work crosses system boundaries.
+- [workflows/](workflows/INDEX.md) — Human-agent procedures used across sessions; read when performing or revising a repeatable process.
+- [loops/](loops/INDEX.md) — Repeatable agent-loop contracts and their experiments; read when testing or automating recurrence.
+- [research/](research/INDEX.md) — Source map and unresolved investigation backlog; read when grounding a proposal or choosing research work.
+- [decisions/](decisions/INDEX.md) — Accepted architectural and process decisions with rationale; read before revisiting settled structure.

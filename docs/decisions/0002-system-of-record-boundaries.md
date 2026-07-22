@@ -1,0 +1,41 @@
+# 0002: System-of-record boundaries
+
+**Status:** Accepted  
+**Date:** 2026-07-22
+
+## Context
+
+The working system includes a general Notes repository, the developing Taskman application, the
+local `br` task tracker, Orca, and this repository. Without explicit boundaries, agents may duplicate
+state, update the wrong system, infer nonexistent synchronization, or treat runtime events as task
+completion.
+
+## Decision
+
+- **This repository** owns curated operating knowledge, workflows, loop contracts, experiments, decisions, and repository-owned tooling.
+- **Notes** owns raw references, broad personal knowledge, and exploratory material not yet promoted here.
+- **Taskman** owns high-level projects, commitments, relationships, human priority, and human-controlled lifecycle.
+- **`br`** owns bounded repository execution tasks, dependencies, claims, status, and completion evidence.
+- **Orca** owns live project/workspace topology, terminals, browsers, agents, orchestration, and scheduled runtime behavior.
+
+Cross-system links should reference stable identifiers and avoid copying mutable state. No system may
+automatically mark another system's work complete until synchronization semantics, failure recovery,
+and human gates are separately designed and accepted.
+
+This decision is canonical for authority assignment. The files under `docs/systems/` own current
+operational detail and dated capability observations. Root and foundation summaries are navigation
+aids and defer to this decision and those profiles if wording diverges.
+
+## Consequences
+
+An outcome may have a Taskman task, several `br` issues, and one or more Orca workspaces, while its
+durable lessons live here and its source material remains in Notes. This is intentional layering, not
+duplication, as long as each layer stores only its own authority.
+
+Integrations begin read-only when possible. Writes across boundaries require explicit ownership,
+idempotency, error handling, and a decision about which human checkpoints remain.
+
+## Revisit when
+
+Taskman exposes stable integration interfaces, `br`/Orca orchestration develops a tested mapping, or
+manual trials demonstrate that the current boundary causes recurring loss or double entry.
