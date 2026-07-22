@@ -1,14 +1,15 @@
 # Session knowledge capture v0
 
-**Status:** Trial complete; awaiting human decision  
-**Contract:** [session knowledge-capture loop](../contracts/session-knowledge-capture.md)
+**Status:** Trial complete; workflow retained  
+**Outcome:** [Decision 0007](../decisions/0007-retain-knowledge-capture-workflow.md) retained and
+reclassified the tested practice as the [knowledge-capture workflow](../workflows/knowledge-capture.md).
 
 ## Hypothesis
 
 A short root guide, one-line hierarchical indexes, explicit system boundaries, and a formalized
-closeout loop will let fresh agents find relevant context quickly while reducing knowledge loss and
-unnecessary human interruption. The underlying workflow is provisionally accepted; this experiment
-determines whether to retain, revise, or automate any part of it.
+closeout process will let fresh agents find relevant context quickly while reducing knowledge loss
+and unnecessary human interruption. The underlying workflow was provisionally accepted; this
+experiment determined whether to retain, revise, or automate any part of it.
 
 ## Trial
 
@@ -123,13 +124,13 @@ For each session, record:
 After Run 4, comparison with the preceding workstreams showed that several technically ready branches
 had been landed automatically, while the final branch remained open after an explicit instruction to
 commit and push. Human review established that the earlier landings conflated readiness with
-authorization. [Decision 0005](../../decisions/0005-explicit-branch-landing.md) now requires agents to
+authorization. [Decision 0005](../decisions/0005-explicit-branch-landing.md) now requires agents to
 commit and push ready branches, report landability, and update the target branch only after an
 explicit request or under an accepted repository auto-land policy. This is additional closeout
 evidence from the completed trial, not a sixth qualifying run.
 
 Reviewing that decision exposed a second portability failure: several authored artifacts named the
-original operator as the permanent gatekeeper. [Decision 0006](../../decisions/0006-person-agnostic-guidance.md)
+original operator as the permanent gatekeeper. [Decision 0006](../decisions/0006-person-agnostic-guidance.md)
 now requires role-based language throughout authored guidance and adds a closeout check for personal
 identifiers. This is another post-run repair rather than an additional qualifying run.
 
@@ -142,5 +143,13 @@ third post-run closeout repair, not an additional qualifying run.
 
 ## Decision after trial
 
-After three to five runs, record the outcome in `docs/decisions/`: retain manually, revise and rerun,
-automate a stable subset, or reject. Automation is not the default conclusion.
+The maintainer retained the practice because the five runs demonstrated clear value and did not
+justify rejection or repetition of the same experiment. Decision 0007 reclassified it as an
+implicitly triggered, manually executed workflow: meaningful learning, decisions, research
+progress, and process or tooling changes trigger capture as part of the current work. It is not
+suited to scheduled execution. Minor evidence-backed adjustments may be made during use without
+rerunning v0; material changes can receive a new bounded experiment when warranted.
+
+Indexed retrieval is the complementary side of the same system. It remains part of session
+orientation rather than a separate contract: agents descend through hierarchical indexes to the
+smallest authoritative context, and discovery failures trigger targeted navigation repairs.

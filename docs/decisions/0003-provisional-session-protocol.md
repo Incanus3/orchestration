@@ -1,6 +1,6 @@
 # 0003: Provisional session protocol
 
-**Status:** Accepted provisionally  
+**Status:** Superseded by [decision 0007](0007-retain-knowledge-capture-workflow.md)  
 **Date:** 2026-07-22  
 **Review condition:** Completion of three to five qualifying material-session runs after the orientation baseline
 
@@ -23,12 +23,9 @@ strength of run 0.
 
 ## Review outcome
 
-After the trial, choose one outcome and record it in a new decision:
-
-- retain the workflow manually;
-- revise it and run another bounded experiment;
-- automate only the stable subset with explicit budgets and failure behavior;
-- reject it and replace the provisional rules.
+[Decision 0007](0007-retain-knowledge-capture-workflow.md) retained the practice after five runs and
+reclassified the tested contract as an internally triggered workflow. It is manually executed as
+part of work that produces a meaningful durable delta, not scheduled as an unattended loop.
 
 ## Consequences
 

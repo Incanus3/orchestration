@@ -9,12 +9,12 @@ they remain discoverable even when individual issues are completed or replaced.
 - Define the minimum Taskman CLI contract needed for agent-safe management of projects, lists, and tasks before treating Taskman as an operational system of record.
 - Define the minimal metadata connecting a Taskman task, one or more `br` issues, and an Orca workspace without duplicating their state.
 - Evaluate useful `br` issue types, labels, gates, and evidence templates for this repository.
-- Run the session knowledge-capture experiment and identify measurable orientation friction.
 - Inventory the highest-value material under `~/Notes/Pocitace/AI` without importing the raw library.
 
 ## After manual workflow evidence
 
-- Determine which session-start and closeout steps merit a reusable skill or script.
+- Determine which stable, deterministic knowledge-capture or retrieval checks merit a reusable skill
+  or script without turning the workflow into scheduled execution.
 - Compare direct Orca agent handoffs with supervised orchestration for bounded research and implementation.
 - Define when an independent verifier should be mandatory and what evidence packet it receives.
 - Explore a read-only morning discovery brief across Taskman, `br`, Orca, and repository state.

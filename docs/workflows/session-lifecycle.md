@@ -1,7 +1,7 @@
 # Session lifecycle
 
-**Status:** Provisional current workflow during the [v0 trial](../loops/experiments/session-knowledge-capture-v0.md)  
-**Decision:** [0003: Provisional session protocol](../decisions/0003-provisional-session-protocol.md)
+**Status:** Accepted current workflow  
+**Decision:** [0007: Retain knowledge capture as an internally triggered workflow](../decisions/0007-retain-knowledge-capture-workflow.md)
 
 ## Purpose
 
@@ -44,7 +44,8 @@ The verifier must be allowed to reject completion.
 
 ## 5. Close out
 
-Follow [the persistence policy](../foundations/persistence-policy.md):
+Run the [knowledge-capture workflow](knowledge-capture.md) for every meaningful durable delta and
+follow [the persistence policy](../foundations/persistence-policy.md):
 
 1. update canonical knowledge and decisions;
 2. update affected indexes;
@@ -61,8 +62,9 @@ Follow [the persistence policy](../foundations/persistence-policy.md):
 9. summarize the achieved outcome and remaining next actions.
 
 Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
-defined for it. Treat technical readiness and authority to update shared target branches as separate
-questions, as required by [decision 0005](../decisions/0005-explicit-branch-landing.md).
+defined for it. Knowledge capture is internally triggered but manually executed as part of the work;
+it is not a scheduled loop. Treat technical readiness and authority to update shared target branches
+as separate questions, as required by [decision 0005](../decisions/0005-explicit-branch-landing.md).
 
 ## Recovery after interruption
 

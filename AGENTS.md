@@ -38,6 +38,9 @@ a change to canonical practice. Use these meanings when applying persistence and
 ## Persistence and navigation
 
 - Persist durable findings and decisions in their canonical documents; do not copy chat transcripts.
+- Treat meaningful new learning, decisions, research progress, and workflow or tooling changes as an
+  implicit trigger for the [knowledge-capture workflow](docs/workflows/knowledge-capture.md). Run it
+  as part of the current work without waiting for a separate request; it is not a scheduled loop.
 - Keep short-lived resume state in `docs/handoffs/`; treat it as an operational delta, not durable
   authority, and remove it when the workstream finishes.
 - Route follow-up work to `br`; identify higher-level or long-running commitments as Taskman-level,

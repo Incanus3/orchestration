@@ -12,9 +12,9 @@ and what should happen next.
 | --- | --- |
 | Stable purpose or principle | `docs/foundations/` |
 | External system role, interface, or constraint | `docs/systems/` |
-| Repeatable human-agent procedure | `docs/workflows/` |
-| Recurring agent process with trigger and stop rules | `docs/loops/contracts/` |
-| Bounded trial and measured result | `docs/loops/experiments/` |
+| Explicitly or internally triggered human-agent procedure | `docs/workflows/` |
+| Recurring process driven by an external signal or schedule, with budgets and stop rules | `docs/loops/` |
+| Bounded trial and measured result | `docs/experiments/` |
 | Accepted structural or process choice | `docs/decisions/` |
 | Source synthesis or unresolved question | `docs/research/` |
 | Short-lived workstream resume state | `docs/handoffs/<workstream>.md` |
@@ -47,7 +47,8 @@ with no expected future value, or complete chat transcripts.
 
 Before declaring material work complete:
 
-1. Update the canonical document for durable findings.
+1. Run the [knowledge-capture workflow](../workflows/knowledge-capture.md) for meaningful durable
+   findings and update their canonical owner.
 2. Record a decision if accepted direction or ownership changed.
 3. Update every affected parent `INDEX.md`.
 4. Create or update `br` issues for bounded follow-up work and dependencies.
@@ -70,7 +71,7 @@ leave two documents claiming current authority over the same behavior.
 
 - Use descriptive lowercase kebab-case filenames.
 - Name stable workflows and loop contracts for the process, without dates or versions.
-- Name experiment files `<loop-name>-vN.md` and keep each bounded trial in one file.
+- Name experiment files `<practice-name>-vN.md` and keep each bounded trial in one file.
 - Name decisions `NNNN-short-title.md` using the next available sequence number.
 - Create a new document only for a new canonical responsibility; otherwise update the existing owner.
 - Add the file and its one-line parent-index entry in the same change.

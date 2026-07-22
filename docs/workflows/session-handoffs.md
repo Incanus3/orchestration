@@ -98,7 +98,7 @@ state and continue work.
 6. Format each entry on one line when practical:
 
    ```text
-   [parked · P1] session-capture-v0 — Decide the completed five-run capture trial. Next: choose retain, revise, automate, or reject.
+   [parked · P1] example-workflow-trial — Decide the completed workflow trial. Next: review the evidence and record the outcome.
    ```
 
    Keep priority inside the brackets and omit it when no linked bead supplies one. Use the handoff
