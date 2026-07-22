@@ -14,11 +14,16 @@ synchronization, or treat runtime events as task completion.
 
 - **This repository** owns curated operating knowledge, workflows, loop contracts, experiments, decisions, and repository-owned tooling.
 - **Notes** owns raw references, broad personal knowledge, and exploratory material not yet promoted here.
-- **Taskman** owns high-level projects, commitments, relationships, human priority, and human-controlled lifecycle.
+- **Taskman (target authority)** owns high-level projects, commitments, relationships, human priority, and human-controlled lifecycle.
 - **`br`** owns bounded repository execution tasks, dependencies, claims, status, and completion evidence.
 - **Orca** owns live project/workspace topology, terminals, browsers, agents, orchestration, and scheduled runtime behavior.
 - **The Agents repository** owns the `skillset` implementation, named reusable skill collections,
   upstream lock metadata, activation aliases, and Codex or Claude Code exposure registrations.
+
+Taskman's assignment describes the intended steady-state boundary, not a claim that its current
+implementation is ready to store operational commitments. Until its system profile records a usable
+agent-facing interface, agents should identify Taskman-level work for human routing rather than use
+the web UI indirectly, automate a browser, or manipulate Taskman's database.
 
 Cross-system links should reference stable identifiers and avoid copying mutable state. No system may
 automatically mark another system's work complete until synchronization semantics, failure recovery,

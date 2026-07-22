@@ -9,9 +9,10 @@ experiments, and may own reusable skills, scripts, plugins, templates, and evalu
 It does not replace the systems it coordinates. The short boundary summary below routes work;
 [decision 0002](docs/decisions/0002-system-of-record-boundaries.md) is canonical for authority, and
 the indexed system profiles own current operational detail. Notes remains the source library,
-Taskman owns high-level commitments, `br` owns repository-local execution tasks, and Orca owns
-workspaces and agent runtime orchestration. The Agents repository owns the global skillset manager,
-named skill collections, and their agent exposure state.
+Taskman is intended to own high-level commitments, `br` owns repository-local execution tasks, and
+Orca owns workspaces and agent runtime orchestration. Taskman is not yet usable as an operational
+task store; consult its system profile before routing work there. The Agents repository owns the
+global skillset manager, named skill collections, and their agent exposure state.
 
 ## Start here
 
@@ -35,7 +36,8 @@ a change to canonical practice. Use these meanings when applying persistence and
 ## Persistence and navigation
 
 - Persist durable findings and decisions in their canonical documents; do not copy chat transcripts.
-- Route follow-up work to `br`; reserve Taskman for higher-level or long-running commitments.
+- Route follow-up work to `br`; identify higher-level or long-running commitments as Taskman-level,
+  but do not write them to Taskman until its system profile records a usable interface.
 - Update a curated content directory's `INDEX.md` whenever its files or child directories change;
   generated operational state such as `.git/`, `.beads/`, and `.doctor/` is exempt.
 - Keep index entries to one grep-friendly line: link, purpose, and when to use it.

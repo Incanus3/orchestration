@@ -18,7 +18,7 @@ and what should happen next.
 | Accepted structural or process choice | `docs/decisions/` |
 | Source synthesis or unresolved question | `docs/research/` |
 | Short-horizon executable work | Repository-local `br` issue |
-| Long-running or real-world commitment | Taskman task |
+| Long-running or real-world commitment | Taskman task once operational; currently identify it for human routing |
 | Raw reference or exploratory personal note | `~/Notes`, normally linked rather than copied |
 | Runtime workspace, terminal, or agent state | Orca |
 | Global skillset tool, collection, lock, activation, or agent-projection state | `~/.agents` |
@@ -26,7 +26,9 @@ and what should happen next.
 Short-horizon work is bounded to this repository and expected to complete within one session or a
 small sequence of sessions. A high-level commitment represents an outcome that remains meaningful
 beyond those execution steps, spans projects or real-world work, or needs human priority and lifecycle
-management. When uncertain, propose the routing rather than silently duplicating the item.
+management. Taskman does not yet provide a usable task-management interface, so identifying a
+Taskman-level commitment is currently a routing decision, not authorization or an instruction to
+store it there. When uncertain, propose the routing rather than silently duplicating the item.
 
 ## What to persist
 

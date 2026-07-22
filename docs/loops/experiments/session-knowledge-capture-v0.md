@@ -49,6 +49,7 @@ For each session, record:
 | --- | --- | --- | --- | --- |
 | 0 | Fresh-context foundation orientation | `AGENTS.md` → hierarchical indexes → scoped system/foundation/workflow/loop/decision docs → relevant `br` issue | Passed core routing; repairs applied | Clarified `br` discovery threshold, material/consequential terms, time-horizon routing, naming, dated snapshots, and provisional-vs-validated status. |
 | 1 | Map the Agents repository and skillset resources | `AGENTS.md` → systems index and authority decision → `~/.agents/AGENTS.md`/README → installed CLI and collection guide | Added the fifth external-system profile and boundary | Initial draft mixed durable capability knowledge with live state; human review established an explicit runtime-state boundary. |
+| 2 | Correct Taskman's operational boundary and integration direction | `AGENTS.md` → Taskman system profile → foundation routing and authority decision → relevant research backlog and `br` issue | Reconciled intended authority with current unusable implementation | Human-provided implementation facts showed that prior wording could route agents to a system that cannot yet manage real tasks. |
 
 ### Run 0 evidence
 
@@ -70,6 +71,16 @@ For each session, record:
 - **Index or routing repair:** Added the system profile and index entry; updated the root summary, operating model, persistence routing, authority decision, and source map.
 - **Human correction:** Active sets, projections, exact counts, and diagnostic health are live data owned by `~/.agents`; the initial persisted snapshot was removed and replaced with query-at-use guidance.
 - **Remaining uncertainty:** The task-to-skillset selection guidance has not yet been evaluated through repeated use.
+
+### Run 2 evidence
+
+- **Authority and routing:** Preserved Taskman's intended ownership of high-level commitments while making its present non-operational status explicit.
+- **Context selection:** Followed the Taskman system profile to foundation routing, the authority decision, research backlog, and existing cross-system integration issue.
+- **Avoidable human interruptions:** None; Jakub supplied the authoritative implementation correction and intended integration direction.
+- **Delegation collision or rework:** None; the changes were tightly coupled documentation updates with one owner.
+- **Knowledge initially at risk:** The implemented feature boundary, the provisional Auggie ACP choice, likely Orca replacement, and the need for an agent-facing CLI.
+- **Index or routing repair:** Prevented agents from attempting Taskman writes, browser automation, or direct database access before a supported interface exists.
+- **Remaining uncertainty:** The first CLI contract and the future Orca integration boundary still require design and implementation in the Taskman project.
 
 ## Decision after trial
 
