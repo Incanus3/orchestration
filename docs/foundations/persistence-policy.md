@@ -54,7 +54,9 @@ Before declaring material work complete:
 5. Update a workstream handoff when work will continue; remove it when the workstream is complete.
 6. Identify any Taskman-level commitment without silently creating one unless authorized.
 7. Record verification evidence and unresolved uncertainty.
-8. Summarize the outcome, not the conversation.
+8. Check modified authored artifacts for personal identifiers; use repository roles unless factual
+   attribution is necessary.
+9. Summarize the outcome, not the conversation.
 
 If nothing durable was learned, it is valid to make no documentation change.
 

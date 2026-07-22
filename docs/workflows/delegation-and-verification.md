@@ -31,7 +31,7 @@ The coordinator remains responsible for synthesis unless ownership was explicitl
 
 ## Keeping the human in the loop
 
-Ask Jakub to decide:
+Ask the operator to decide:
 
 - priority among meaningful alternatives;
 - changes to the intended outcome or system-of-record boundary;

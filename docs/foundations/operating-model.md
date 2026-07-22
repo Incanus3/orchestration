@@ -29,9 +29,9 @@ New material moves through explicit states:
 6. **Practice:** current workflow or loop contract.
 7. **Tool:** automation justified by stable repeated practice.
 
-Do not present a proposal or one successful trial as validated practice. Jakub may explicitly adopt a
-provisional practice before validation when immediate working rules are needed; label it, link its
-experiment, and set the review condition that will retain, revise, or remove it.
+Do not present a proposal or one successful trial as validated practice. A maintainer may explicitly
+adopt a provisional practice before validation when immediate working rules are needed; label it,
+link its experiment, and set the review condition that will retain, revise, or remove it.
 
 ## Work lifecycle
 

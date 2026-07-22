@@ -2,8 +2,8 @@
 
 ## Mission
 
-Improve Jakub's working process by designing a system that helps humans and agents discover useful
-work, delegate bounded units, verify outcomes, persist state, and resume intelligently.
+Improve human-agent working processes by designing a system that helps people and agents discover
+useful work, delegate bounded units, verify outcomes, persist state, and resume intelligently.
 
 This repository is the curated entry point for that system. It should let a new agent orient itself
 quickly, find only the context it needs, and leave the system more useful than it found it.
@@ -32,11 +32,25 @@ It references rather than absorbs raw personal notes, external task state, and O
 8. **State outlives sessions.** Decisions, results, and next actions must survive conversation loss.
 9. **Ratchet from failure.** Turn repeated mistakes into the smallest durable rule, check, example, or tool.
 10. **Earn automation.** Test a process manually and measure its friction before encoding it.
+11. **Describe roles, not people.** Keep authored guidance reusable by expressing authority and
+    responsibility through roles rather than personal names, accounts, or absolute home paths.
+
+## Person-agnostic operating language
+
+Use `requester` for the person defining the current task, `operator` for the person controlling a
+run and its consequential actions, `maintainer` for repository-policy ownership, and `reviewer` for
+independent judgment. Do not hardcode a particular person as the repository's audience, owner, or
+gatekeeper.
+
+Specific attribution is acceptable only when it is itself factual provenance, such as a source
+citation, legal attribution, Git authorship, or generated task metadata. Provenance must not grant
+repository authority or alter workflow behavior. Apply this principle to new and revised authored
+artifacts and repair person-specific language when encountered.
 
 ## What success looks like
 
 - A fresh agent can identify the relevant guidance without scanning the entire repository.
-- Jakub is interrupted for decisions that need judgment, not routine coordination.
+- The operator is interrupted for decisions that need judgment, not routine coordination.
 - Delegated work has clear ownership, evidence, and recovery paths.
 - Important knowledge does not remain trapped in chat.
 - Repeated friction produces observable improvements in the surrounding system.

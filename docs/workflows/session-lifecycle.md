@@ -32,7 +32,7 @@ serial, tightly coupled, or cheaper to complete directly.
 
 - Delegate independent questions or isolated implementations when parallelism pays for its coordination.
 - Give each writable artifact exactly one owner.
-- Keep Jakub informed at meaningful checkpoints, decisions, blockers, and scope changes.
+- Keep the operator informed at meaningful checkpoints, decisions, blockers, and scope changes.
 - Persist important intermediate state when losing it would make recovery expensive.
 - Treat unexpected results as evidence; do not smooth them into a success narrative.
 
@@ -51,10 +51,12 @@ Follow [the persistence policy](../foundations/persistence-policy.md):
 3. update or create `br` follow-ups and dependency state;
 4. update the active handoff when work remains, or remove it when the workstream completes;
 5. record evidence and uncertainty;
-6. commit and push ready work on a reviewable branch, report whether it is ready to land, and leave
-   the target branch unchanged unless Jakub explicitly requests landing or an accepted repository
-   auto-land policy authorizes it;
-7. summarize the achieved outcome and remaining next actions.
+6. check modified authored artifacts for person-specific language and express authority through the
+   roles defined by [decision 0006](../decisions/0006-person-agnostic-guidance.md);
+7. commit and push ready work on a reviewable branch, report whether it is ready to land, and leave
+   the target branch unchanged unless the repository operator explicitly requests landing or an
+   accepted repository auto-land policy authorizes it;
+8. summarize the achieved outcome and remaining next actions.
 
 Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
 defined for it. Treat technical readiness and authority to update shared target branches as separate

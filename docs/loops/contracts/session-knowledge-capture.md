@@ -38,7 +38,7 @@ effective and stable enough to retain or partly automate; it is not yet a valida
 5. Verify against the agreed evidence.
 6. Persist findings, decisions, and follow-ups.
 7. Update the experiment log during the initial trial.
-8. Stop and return the outcome to Jakub.
+8. Stop and return the outcome to the requester.
 
 ## Automation gate
 

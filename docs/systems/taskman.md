@@ -27,7 +27,8 @@ feature as available.
 Until this boundary changes:
 
 - use repository-local `br` for bounded executable work;
-- identify high-level or long-running work as Taskman-level, but ask Jakub where it should be recorded;
+- identify high-level or long-running work as Taskman-level, but ask the operator where it should be
+  recorded;
 - do not automate Taskman's web UI or interact with its database as a substitute for a supported interface.
 
 ## Intended use once operational
@@ -61,8 +62,8 @@ machine-readable output, validation and errors, supported operations, and human 
 
 ## Human gates
 
-Jakub controls task priority, lifecycle transitions, acceptance into Done, and creation of high-level
-commitments unless he explicitly delegates those actions.
+The operator controls task priority, lifecycle transitions, acceptance into Done, and creation of
+high-level commitments unless those actions are explicitly delegated.
 
 ## Open integration questions
 

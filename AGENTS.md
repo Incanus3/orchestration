@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository is the control plane for improving Jakub's human-agent working system. It curates
+This repository is the control plane for improving human-agent working systems. It curates
 knowledge about the surrounding tools, defines workflows and loop contracts, records decisions and
 experiments, and may own reusable skills, scripts, plugins, templates, and evaluators.
 
@@ -54,8 +54,10 @@ a change to canonical practice. Use these meanings when applying persistence and
 - Delegate bounded, independent work with a clear output, allowed actions, and acceptance criteria.
 - Give each writable artifact one owner; isolate concurrent implementation work when collision is possible.
 - For consequential work, separate the maker from the verifier and require artifact-based evidence.
-- Keep Jakub in control of priorities, scope expansions, irreversible or external actions, and promotion
-  of experimental workflows into canonical practice.
+- Keep the repository operator in control of priorities, scope expansions, irreversible or external
+  actions, and promotion of experimental workflows into canonical practice.
+- Keep authored guidance person-agnostic: express authority through roles such as requester,
+  operator, maintainer, and reviewer rather than names or personal identifiers.
 - Escalate uncertainty that changes intent or blast radius; do not silently choose on the user's behalf.
 
 See [docs/workflows/delegation-and-verification.md](docs/workflows/delegation-and-verification.md).

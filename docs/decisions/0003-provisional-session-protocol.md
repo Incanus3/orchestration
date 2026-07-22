@@ -17,8 +17,9 @@ Adopt `docs/workflows/session-lifecycle.md`, the persistence policy, and the roo
 provisional current workflow. Formalize them in the session knowledge-capture loop and run the v0
 experiment for three to five materially different sessions after the run-0 orientation baseline.
 
-The rules are binding during the trial because Jakub explicitly accepted them. They are not yet a
-validated loop and must not be scheduled or generalized into tooling on the strength of run 0.
+The rules are binding during the trial because the repository operator explicitly accepted them.
+They are not yet a validated loop and must not be scheduled or generalized into tooling on the
+strength of run 0.
 
 ## Review outcome
 

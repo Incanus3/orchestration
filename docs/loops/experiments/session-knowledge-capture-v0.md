@@ -78,7 +78,8 @@ For each session, record:
 
 - **Authority and routing:** Preserved Taskman's intended ownership of high-level commitments while making its present non-operational status explicit.
 - **Context selection:** Followed the Taskman system profile to foundation routing, the authority decision, research backlog, and existing cross-system integration issue.
-- **Avoidable human interruptions:** None; Jakub supplied the authoritative implementation correction and intended integration direction.
+- **Avoidable human interruptions:** None; the operator supplied the authoritative implementation
+  correction and intended integration direction.
 - **Delegation collision or rework:** None; the changes were tightly coupled documentation updates with one owner.
 - **Knowledge initially at risk:** The implemented feature boundary, the provisional Auggie ACP choice, likely Orca replacement, and the need for an agent-facing CLI.
 - **Index or routing repair:** Prevented agents from attempting Taskman writes, browser automation, or direct database access before a supported interface exists.
@@ -102,7 +103,8 @@ For each session, record:
 - **Context selection:** Resolved the named handoff through its index, followed only its decision,
   workflow, issue, and personal-skill references, then refreshed live task and workspace state.
 - **Avoidable human interruptions:** None; the explicit `$resume handoff-system` request satisfied the
-  recorded implementation gate, and no additional discoverable context was requested from Jakub.
+  recorded implementation gate, and no additional discoverable context was requested from the
+  operator.
 - **Delegation collision or rework:** No collision; the independent verifier was read-only and each
   forward-test writer used a separate temporary fixture.
 - **Knowledge initially at risk:** Resume must update only the stale owner instead of mutating durable
@@ -125,6 +127,11 @@ authorization. [Decision 0005](../../decisions/0005-explicit-branch-landing.md) 
 commit and push ready branches, report landability, and update the target branch only after an
 explicit request or under an accepted repository auto-land policy. This is additional closeout
 evidence from the completed trial, not a sixth qualifying run.
+
+Reviewing that decision exposed a second portability failure: several authored artifacts named the
+original operator as the permanent gatekeeper. [Decision 0006](../../decisions/0006-person-agnostic-guidance.md)
+now requires role-based language throughout authored guidance and adds a closeout check for personal
+identifiers. This is another post-run repair rather than an additional qualifying run.
 
 ## Decision after trial
 

@@ -21,8 +21,8 @@ Absent an explicit repository auto-land policy, agents finish ready work on a re
 
 1. commit and push the branch;
 2. report its verification state and whether it is ready to land;
-3. leave the branch open until Jakub explicitly requests landing or another accepted project policy
-   supplies that authorization.
+3. leave the branch open until the repository operator explicitly requests landing or another
+   accepted project policy supplies that authorization.
 
 An instruction to commit and push is a stopping point, not implicit permission to update the target
 branch. Generic completion language such as “finish” or “close out” also does not broaden authority
