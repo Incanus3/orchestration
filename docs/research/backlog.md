@@ -11,8 +11,8 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## After manual workflow evidence
 
-- Define a safe manual Orca dispatch retry contract that retires superseded contexts and exposes
-  enough history for recovery (`orch-fru`).
+- Promote the locally validated Orca manual dispatch retry patch upstream, then recheck the
+  two-context cleanup and public history contract in a packaged runtime (`orch-fru`).
 - Validate disabled-first automation creation, precheck skips, existing-workspace session reuse,
   fresh-session fallback, missed-run grace, and rerun evidence in a disposable workspace
   (`orch-validate-orca-automation-semantics-uzb`).

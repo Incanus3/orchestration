@@ -60,7 +60,13 @@ experiment](../experiments/orca-orchestration-restart-retry-v1.md).
 Do not manually retry an active dispatch with `orchestration task-update --status ready`. The
 validated control left the superseded dispatch marked `dispatched` after the replacement completed,
 while `dispatch-show` exposed only the latest row. Use runtime-managed failure handling and escalate
-when that path is unavailable until `orch-fru` defines a safe manual recovery contract.
+when that path is unavailable on Orca 1.4.152.
+
+A current-source patch has locally validated the intended replacement contract: `task-update
+--status ready` atomically fails the active context and counts toward the circuit breaker;
+completion retires legacy overlaps; and `dispatch-show` exposes newest-first history while
+preserving its legacy latest field. Do not rely on this behavior until the active build includes the
+patch. See the [manual dispatch retry experiment](../experiments/orca-manual-dispatch-retry-v1.md).
 
 ## CLI safety boundary
 
@@ -98,5 +104,5 @@ depending on workspace registration, readiness, or automation configuration.
 - Which `br` events should create or update Orca orchestration tasks.
 - How evidence and terminal outcomes should flow back without duplicating runtime logs.
 - When coordinator loops provide enough benefit to justify their orchestration tax.
-- How manual dispatch failure and retry should retire superseded contexts and expose their history
-  (`orch-fru`).
+- How the locally validated manual dispatch retry patch should be promoted upstream and rechecked in
+  a packaged runtime (`orch-fru`).

@@ -316,7 +316,10 @@ The completed [orchestration restart and retry
 experiment](../experiments/orca-orchestration-restart-retry-v1.md) established restart persistence
 for messages, tasks, pending gates, and active dispatches on Orca 1.4.152. It also validated
 post-re-list worker authority and stale-pair rejection. Its manual retry control left a superseded
-dispatch marked active and hidden by `dispatch-show`; `orch-fru` owns that follow-up.
+dispatch marked active and hidden by `dispatch-show`. The follow-up [manual dispatch retry
+experiment](../experiments/orca-manual-dispatch-retry-v1.md) validates a current-source patch that
+atomically fails the active context, enforces the circuit breaker, retires legacy overlaps, and
+returns newest-first history. It is not yet installed or promoted upstream.
 
 ## Sources
 
