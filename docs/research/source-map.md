@@ -8,7 +8,12 @@
 - `~/Projects/elixir/taskman/docs/product/agent-sessions.md` — Authoritative current boundary between Taskman and external agent runtimes.
 - `~/Projects/elixir/taskman/docs/planning/roadmap.md` — Current Taskman maturity and delivery direction as of 2026-07-19.
 - `br capabilities --format json` and `br robot-docs guide` — Current installed `br` contracts, safe entry points, and machine-output behavior.
-- `orca agent-context --json`, runtime status, and current worktree state — Current Orca command surface and live capability evidence.
+- Orca 1.4.150 `agent-context` schema version 1, all 206 installed help surfaces, build-matched
+  `orca-cli` and `orchestration` guides, read-only runtime/error probes, and the official
+  [CLI reference](https://www.onorca.dev/docs/cli/reference),
+  [orchestration guide](https://www.onorca.dev/docs/cli/orchestration), and related product
+  documentation reviewed on 2026-07-23 — Current command, agent-session, and coordination evidence;
+  synthesized in [the Orca CLI capability map](workspace-runtime-capability-map.md).
 - `~/.agents/README.md` and `skillset --help` — Current `skillset` lifecycle, projection model, and safety behavior.
 - `~/.agents/docs/guides/skillset-comparison.md` — Existing qualitative comparison of the Obra, Osmani, and Pocock collections.
 

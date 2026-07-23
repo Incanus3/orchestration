@@ -5,13 +5,23 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## Near term
 
-- Map the full `orca` CLI command surface and capability groups, especially the shared terminal/agent model, agent-session lifecycle and interaction, and structured human-to-agent or agent-to-agent orchestration.
 - Define the minimum Taskman CLI contract needed for agent-safe management of projects, lists, and tasks before treating Taskman as an operational system of record.
 - Define the minimal metadata connecting a Taskman task, one or more `br` issues, and an Orca workspace without duplicating their state.
 - Evaluate useful `br` issue types, labels, gates, and evidence templates for this repository.
 
 ## After manual workflow evidence
 
+- Validate Orca agent-first worktree creation, returned terminal handles, and stale-handle recovery
+  across configured and unconfigured terminal layouts in a disposable repository
+  (`orch-validate-orca-agent-handle-recovery-uu8`).
+- Validate Orca message, task, gate, and dispatch persistence and stale-dispatch rejection across a
+  runtime restart and controlled retry (`orch-validate-orca-orchestration-restart-hal`).
+- Validate disabled-first automation creation, precheck skips, existing-workspace session reuse,
+  fresh-session fallback, missed-run grace, and rerun evidence in a disposable workspace
+  (`orch-validate-orca-automation-semantics-uzb`).
+- Validate CLI discovery conformance so root help and machine-readable context stay aligned and
+  passthrough commands such as `claude-teams` cannot be mistaken for inert help surfaces
+  (`orch-validate-orca-cli-conformance-bx8`).
 - Determine which stable, deterministic knowledge-capture or retrieval checks merit a reusable skill
   or script without turning the workflow into scheduled execution.
 - Compare direct Orca agent handoffs with supervised orchestration for bounded research and implementation.

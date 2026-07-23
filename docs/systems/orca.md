@@ -9,6 +9,11 @@ embedded browser tabs, agents, scheduled automations, and structured orchestrati
 Orca is authoritative for live workspace topology and runtime state. This repository documents how
 that runtime should be used; it does not mirror live terminal or browser state into Markdown.
 
+For the installed command and lifecycle model, see the reviewed
+[Orca CLI capability map](../research/workspace-runtime-capability-map.md). Re-check
+`orca agent-context --json` and the build-matched `orca skills get <topic> --full --json` after an
+Orca update; root help and globally projected skill files can lag the installed machine contract.
+
 ## Use Orca for
 
 - creating isolated workspaces for parallel or risky work;
@@ -20,13 +25,39 @@ that runtime should be used; it does not mirror live terminal or browser state i
 
 ## Delegation boundary
 
-Use a separate worktree when a worker will make independent repository changes or needs collision
-isolation. Use another agent in the current workspace for read-only analysis or verification that
-cannot conflict. A full handoff transfers ownership; supervised orchestration retains coordinator
-responsibility and requires explicit tracking.
+Treat worker session placement and checkout placement as separate decisions. Start a fresh agent in
+an existing checkout with `terminal create`; create another worktree only when the requester asks
+for one or a concrete checkout/filesystem conflict requires isolation. Independent concurrent
+repository writes are such a conflict unless artifact ownership makes collision impossible.
+
+A full handoff transfers ownership and stops monitoring. Supervised orchestration retains
+coordinator responsibility and requires task/dispatch tracking. Use direct terminal input only when
+task provenance, blocking ask/reply, and completion authority are unnecessary.
 
 Keep one owner for each writable artifact. Use the task/specification system for intent, `br` for the
 execution graph, and Orca for execution placement.
+
+## Terminal and agent identity
+
+A terminal is Orca's live process pane. An agent session is a recognized agent process running in
+one terminal in one worktree; every agent session has a terminal, but not every terminal is an
+agent. Terminal handles are runtime-scoped routing addresses and must be reacquired after
+`terminal_handle_stale`.
+
+Orchestration task and dispatch IDs, not terminal handles alone, authorize lifecycle events such as
+`worker_done`. Browser element references are narrower still: they are scoped to a snapshot and must
+be refreshed after navigation or DOM-changing actions.
+
+## CLI safety boundary
+
+On Linux outside an Orca-managed terminal, use `orca-ide`; bare `orca` can resolve to the GNOME
+screen reader. Prefer `--json`, branch on structured error codes, and use explicit selectors for
+remote targets.
+
+Require operator intent before worktree or setup deletion, orchestration reset, automation
+enablement or execution, external ticket/message writes, browser or computer actions with
+real-world effects, and arbitrary passthrough execution. `orchestration check` consumes unread state
+unless called with `--peek` or `--all`.
 
 ## Browser boundary
 
