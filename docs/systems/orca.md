@@ -54,6 +54,12 @@ On Linux outside an Orca-managed terminal, use `orca-ide`; bare `orca` can resol
 screen reader. Prefer `--json`, branch on structured error codes, and use explicit selectors for
 remote targets.
 
+Treat root help as an orientation surface, not a complete command inventory. Use `agent-context` for
+enumeration and inspect each command's `argumentMode` before probing help: `parsed` commands
+intercept `--help` locally, while `passthrough` commands own every trailing argument and must be
+discovered from schema `usage` and `notes` without execution. See the completed [discovery
+conformance experiment](../experiments/orca-cli-discovery-conformance-v1.md).
+
 Require operator intent before worktree or setup deletion, orchestration reset, automation
 enablement or execution, external ticket/message writes, browser or computer actions with
 real-world effects, and arbitrary passthrough execution. `orchestration check` consumes unread state

@@ -265,8 +265,8 @@ Special recovery:
 | Finding | Installed schema | Skill guidance | Official docs | Operational conclusion |
 | --- | --- | --- | --- | --- |
 | CLI version flag | `--version` falls through to root help | Not promised | Not documented | Read the packaged app version; do not depend on `orca --version` |
-| Root command overview | Omits `orchestration ask` and several Android emulator commands | Guides use `ask`; emulator text is iOS-oriented | Orchestration docs use `ask`; current overview mentions mobile control | Use `agent-context`, not root help, for completeness |
-| Help inertness | 205 parsed commands honor help; `claude-teams` is passthrough | Passthrough caveat is not prominent | Not covered | Never probe passthrough commands as if `--help` were guaranteed inert |
+| Root command overview | Installed and development builds omit `orchestration ask` and seven Android emulator commands; the development overview names 153 of 206 schema leaves literally | Guides use `ask`; emulator text is iOS-oriented | Orchestration docs use `ask`; current overview mentions mobile control | Treat root help as orientation and use `agent-context` for completeness |
+| Help inertness | Installed and development builds expose 205 parsed commands and one passthrough; all development-build parsed help checks passed | Passthrough caveat is not prominent | Not covered | Gate probes on `argumentMode`; never invoke `--help` for passthrough commands |
 | New-agent return handle | Current notes prefer `result.agentTerminalHandle`, then older `result.startupTerminal.handle` | Projected skill says to use `startupTerminal.handle` first | Docs tell callers to re-list when needed | Prefer the current schema note and retain both fallbacks |
 | Worker placement | Build-matched orchestration guide defaults parallel workers to fresh terminals in the required worktree and allows new worktrees only on request or concrete conflict | Projected global guide also allows an independent isolated checkout by default | Worktree docs emphasize isolation; orchestration docs do not settle the default | A fresh worker is a terminal decision; create a worktree only for requested or concrete checkout isolation |
 | Emulator scope | Schema exposes both iOS-oriented controls and Android devices/install/launch/logcat/permissions | General CLI guide describes an iOS simulator and delegates detail | Skills registry has separate iOS and Android guides | Consult the dedicated build-matched emulator guide before control; do not infer platform from root help |
@@ -276,7 +276,20 @@ The projected `orca-cli` guide matched the bundled guide except for a trailing n
 `orchestration` guide lagged the bundled guide in its worker-placement rule. Build-matched guides
 therefore need to win when global projection and installed behavior disagree.
 
-## Follow-up experiments
+## Development-build discovery conformance
+
+The completed [Orca CLI discovery conformance v1
+experiment](../experiments/orca-cli-discovery-conformance-v1.md) built Orca 1.4.151-rc.1 from source
+in a disposable directory. All 205 parsed leaf-help checks and all 24 group-help checks matched the
+206-command schema, including under an unresolved runtime selector. Root help omitted 53 literal
+schema paths, confirming that it is a curated overview rather than an inventory.
+
+The experiment established `argumentMode` as the help-safety contract: `parsed` commands intercept
+help locally, while `passthrough` commands own every trailing argument and must be discovered from
+their schema `usage` and `notes` without execution. `claude-teams` was the sole passthrough command
+and correctly exposed no Orca flags.
+
+## Remaining follow-up experiments
 
 These behaviors need disposable, explicitly authorized runtime experiments rather than production
 state:
@@ -293,10 +306,6 @@ state:
    disposable repo/worktree, validate disabled-first setup,
    precheck skip behavior, existing-workspace session reuse, fresh-session fallback, missed-run
    grace, and failure/rerun records.
-4. **Discovery conformance** (`orch-validate-orca-cli-conformance-bx8`): test a development build
-   for root-help/schema drift and require help to remain inert or clearly marked for every
-   passthrough command, starting with `claude-teams`.
-
 ## Sources
 
 Local and installed sources reviewed on 2026-07-23:
@@ -306,6 +315,9 @@ Local and installed sources reviewed on 2026-07-23:
 - `orca-ide skills get orca-cli --full --json` and `orca-ide skills get orchestration --full --json`.
 - `~/.agents/skillsets/always-on/skills/orca-cli/SKILL.md`.
 - `~/.agents/skillsets/always-on/skills/orchestration/SKILL.md`.
+- Orca 1.4.151-rc.1 source commit
+  [`1648251`](https://github.com/stablyai/orca/commit/1648251fb82fed419bb52231177de91a2b45a185),
+  its locked disposable development build, and focused upstream CLI test suites.
 
 Current official sources reviewed on 2026-07-23:
 

@@ -19,9 +19,6 @@ they remain discoverable even when individual issues are completed or replaced.
 - Validate disabled-first automation creation, precheck skips, existing-workspace session reuse,
   fresh-session fallback, missed-run grace, and rerun evidence in a disposable workspace
   (`orch-validate-orca-automation-semantics-uzb`).
-- Validate CLI discovery conformance so root help and machine-readable context stay aligned and
-  passthrough commands such as `claude-teams` cannot be mistaken for inert help surfaces
-  (`orch-validate-orca-cli-conformance-bx8`).
 - Determine which stable, deterministic knowledge-capture or retrieval checks merit a reusable skill
   or script without turning the workflow into scheduled execution.
 - Compare direct Orca agent handoffs with supervised orchestration for bounded research and implementation.

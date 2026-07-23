@@ -1,2 +1,5 @@
 # br doctor per-run artifacts
 .doctor/
+
+# bv (beads viewer) local config and caches
+.bv/

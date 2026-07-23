@@ -14,6 +14,11 @@
   [orchestration guide](https://www.onorca.dev/docs/cli/orchestration), and related product
   documentation reviewed on 2026-07-23 — Current command, agent-session, and coordination evidence;
   synthesized in [the Orca CLI capability map](workspace-runtime-capability-map.md).
+- Orca 1.4.151-rc.1 source commit
+  [`1648251`](https://github.com/stablyai/orca/commit/1648251fb82fed419bb52231177de91a2b45a185),
+  its locked development build, all 205 parsed leaf-help surfaces, 24 group-help surfaces, and
+  focused upstream CLI tests reviewed on 2026-07-23 — Disposable-build evidence for
+  [CLI discovery conformance](../experiments/orca-cli-discovery-conformance-v1.md).
 - `~/.agents/README.md` and `skillset --help` — Current `skillset` lifecycle, projection model, and safety behavior.
 - `~/.agents/docs/guides/skillset-comparison.md` — Existing qualitative comparison of the Obra, Osmani, and Pocock collections.
 
