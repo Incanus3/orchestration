@@ -116,9 +116,12 @@ worktree creates visible workspace lineage; it is not required merely to create 
 | Task and dispatch IDs | Orchestration lifecycle authority | Include both in `worker_done` and heartbeat; a stale dispatch must not complete a retry |
 | Message/thread IDs | Runtime orchestration conversation identity | Reply or continue a thread without using terminal output as a mailbox |
 
-The persistence of every orchestration object across a complete runtime restart was not tested.
-“Runtime-global” means not scoped to one worktree; it should not be interpreted as proof of durable
-restart persistence.
+Messages, tasks, pending decision gates, and active dispatches persisted across a complete isolated
+runtime restart on Orca 1.4.152. A worker recovered through exact-worktree re-listing retained
+authority for its original task/dispatch pair, and a superseded pair could not complete the active
+replacement. “Runtime-global” still means not scoped to one worktree; see the completed
+[restart and retry experiment](../experiments/orca-orchestration-restart-retry-v1.md) for the tested
+build, limits, and unsafe manual retry residue.
 
 ## Agent-session lifecycle
 
@@ -295,11 +298,7 @@ and correctly exposed no Orca flags.
 These behaviors need disposable, explicitly authorized runtime experiments rather than production
 state:
 
-1. **Orchestration restart and retry semantics** (`orch-validate-orca-orchestration-restart-hal`):
-   establish persistence of messages, tasks, gates,
-   and dispatches across a runtime restart; retry one dispatch and verify that the stale dispatch
-   cannot complete the task.
-2. **Automation execution semantics** (`orch-validate-orca-automation-semantics-uzb`): in a
+1. **Automation execution semantics** (`orch-validate-orca-automation-semantics-uzb`): in a
    disposable repo/worktree, validate disabled-first setup,
    precheck skip behavior, existing-workspace session reuse, fresh-session fallback, missed-run
    grace, and failure/rerun records.
@@ -312,6 +311,12 @@ Both current and legacy agent-first fields were present and equal. After a contr
 restart, pre-list probes returned `terminal_handle_stale`; the exact-worktree list returned the same
 opaque handle strings, after which a single-route send produced one prompt and one response. This
 validates the sequence, not a causal re-registration mechanism.
+
+The completed [orchestration restart and retry
+experiment](../experiments/orca-orchestration-restart-retry-v1.md) established restart persistence
+for messages, tasks, pending gates, and active dispatches on Orca 1.4.152. It also validated
+post-re-list worker authority and stale-pair rejection. Its manual retry control left a superseded
+dispatch marked active and hidden by `dispatch-show`; `orch-fru` owns that follow-up.
 
 ## Sources
 
@@ -328,6 +333,9 @@ Local and installed sources reviewed on 2026-07-23:
 - Orca 1.4.151-rc.1 source commit
   [`7ab6014`](https://github.com/stablyai/orca/commit/7ab601487c2e4c05b7067a5157e395300a0bdc0c)
   and the isolated agent handle recovery experiment.
+- Orca 1.4.152 source commit
+  [`ea2d3e0`](https://github.com/stablyai/orca/commit/ea2d3e05d664ab21ba35b5272004398daf2884cd)
+  and the isolated orchestration restart and retry experiment.
 
 Current official sources reviewed on 2026-07-23:
 

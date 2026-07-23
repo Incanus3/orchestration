@@ -11,8 +11,8 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## After manual workflow evidence
 
-- Validate Orca message, task, gate, and dispatch persistence and stale-dispatch rejection across a
-  runtime restart and controlled retry (`orch-validate-orca-orchestration-restart-hal`).
+- Define a safe manual Orca dispatch retry contract that retires superseded contexts and exposes
+  enough history for recovery (`orch-fru`).
 - Validate disabled-first automation creation, precheck skips, existing-workspace session reuse,
   fresh-session fallback, missed-run grace, and rerun evidence in a disposable workspace
   (`orch-validate-orca-automation-semantics-uzb`).

@@ -51,6 +51,17 @@ Orchestration task and dispatch IDs, not terminal handles alone, authorize lifec
 `worker_done`. Browser element references are narrower still: they are scoped to a snapshot and must
 be refreshed after navigation or DOM-changing actions.
 
+Messages, tasks, pending decision gates, and active dispatches survived a complete isolated runtime
+restart on Orca 1.4.152. After exact-worktree re-listing, the persisted worker completed its original
+dispatch with the original task and dispatch IDs. A superseded pair could not complete its active
+replacement. See the completed [orchestration restart and retry
+experiment](../experiments/orca-orchestration-restart-retry-v1.md).
+
+Do not manually retry an active dispatch with `orchestration task-update --status ready`. The
+validated control left the superseded dispatch marked `dispatched` after the replacement completed,
+while `dispatch-show` exposed only the latest row. Use runtime-managed failure handling and escalate
+when that path is unavailable until `orch-fru` defines a safe manual recovery contract.
+
 ## CLI safety boundary
 
 On Linux outside an Orca-managed terminal, use `orca-ide`; bare `orca` can resolve to the GNOME
@@ -87,3 +98,5 @@ depending on workspace registration, readiness, or automation configuration.
 - Which `br` events should create or update Orca orchestration tasks.
 - How evidence and terminal outcomes should flow back without duplicating runtime logs.
 - When coordinator loops provide enough benefit to justify their orchestration tax.
+- How manual dispatch failure and retry should retire superseded contexts and expose their history
+  (`orch-fru`).
