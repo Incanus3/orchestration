@@ -41,8 +41,11 @@ execution graph, and Orca for execution placement.
 
 A terminal is Orca's live process pane. An agent session is a recognized agent process running in
 one terminal in one worktree; every agent session has a terminal, but not every terminal is an
-agent. Terminal handles are runtime-scoped routing addresses and must be reacquired after
-`terminal_handle_stale`.
+agent. After `terminal_handle_stale` or a runtime restart, re-list the exact worktree and use only
+the freshly listed route. In the completed experiment, subsequent calls succeeded even though the
+returned opaque handle string was unchanged. Do not use lexical equality as freshness evidence or
+send through both references. See the completed
+[agent handle recovery experiment](../experiments/orca-agent-handle-recovery-v1.md).
 
 Orchestration task and dispatch IDs, not terminal handles alone, authorize lifecycle events such as
 `worker_done`. Browser element references are narrower still: they are scoped to a snapshot and must

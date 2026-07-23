@@ -11,9 +11,6 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## After manual workflow evidence
 
-- Validate Orca agent-first worktree creation, returned terminal handles, and stale-handle recovery
-  across configured and unconfigured terminal layouts in a disposable repository
-  (`orch-validate-orca-agent-handle-recovery-uu8`).
 - Validate Orca message, task, gate, and dispatch persistence and stale-dispatch rejection across a
   runtime restart and controlled retry (`orch-validate-orca-orchestration-restart-hal`).
 - Validate disabled-first automation creation, precheck skips, existing-workspace session reuse,

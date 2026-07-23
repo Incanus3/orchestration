@@ -110,7 +110,7 @@ worktree creates visible workspace lineage; it is not required merely to create 
 | Project, host, setup, or repo ID | Durable Orca record on a runtime | Select execution placement and backing repository |
 | Worktree ID | Full `<repo-id>::<path>` address | Copy the full value; a repo ID alone cannot target the worktree |
 | Worktree selector | `id:`, `name:`, `path:`, `branch:`, `issue:`, `active`, or `current` | Discovery and human-friendly targeting; prefer explicit server-side selectors for remote calls |
-| Terminal handle | Live routing address for a pane/session | Re-list after runtime restart or `terminal_handle_stale`; never dual-send to old and replacement handles |
+| Terminal handle | Live routing address for a pane/session | Re-list the exact worktree after runtime restart or `terminal_handle_stale`; use only the freshly discovered route even when its opaque string is unchanged |
 | Browser page ID | Live tab address | Use for concurrent tab automation; re-list when the tab disappears |
 | Browser element ref | Snapshot-local element address | Re-snapshot after navigation, tab switch, DOM-changing action, or stale-ref error |
 | Task and dispatch IDs | Orchestration lifecycle authority | Include both in `worker_done` and heartbeat; a stale dispatch must not complete a retry |
@@ -126,7 +126,7 @@ restart persistence.
 | --- | --- | --- |
 | Start | `orca terminal create --worktree active --command "codex" --json` | `orca worktree create --name <name> --agent codex --prompt <task> --json` |
 | Choose context | `--worktree <selector>` | `--repo`, `--project` plus host/setup, base ref, and lineage flags |
-| Obtain handle | Read the create result or re-list the selected worktree | Prefer `result.agentTerminalHandle`; accept older `result.startupTerminal.handle`; otherwise re-list |
+| Obtain handle | Use `result.terminal.handle` | Prefer `result.agentTerminalHandle`; accept older `result.startupTerminal.handle`; otherwise re-list |
 | Deliver first task | Wait for `tui-idle`, then `terminal send` | Use `--prompt` with `--agent`; use the two-step terminal path only when custom agent argv requires it |
 | Inspect state | `worktree ps`, `terminal list`, `terminal show` | Same, with an explicit new-worktree selector |
 | Read output | `terminal read`; page from `nextCursor` and observe `oldestCursor` | Same |
@@ -253,7 +253,8 @@ Require explicit operator intent before:
 
 Special recovery:
 
-- Re-list and replace a stale terminal handle; never send to both old and new handles.
+- Re-list the exact worktree after a stale terminal handle and use only that freshly discovered
+  route. Its opaque string may equal the pre-restart value; never send through both references.
 - Re-snapshot the browser after navigation or a stale element reference.
 - Treat orchestration wait timeout as a liveness checkpoint; inspect task and terminal state before
   retrying.
@@ -294,18 +295,24 @@ and correctly exposed no Orca flags.
 These behaviors need disposable, explicitly authorized runtime experiments rather than production
 state:
 
-1. **Agent-first creation and handle recovery** (`orch-validate-orca-agent-handle-recovery-uu8`):
-   compare configured and unconfigured default terminal
-   layouts, validate `agentTerminalHandle`/legacy fallback behavior, and restart the runtime to test
-   stale-handle reacquisition without double delivery.
-2. **Orchestration restart and retry semantics** (`orch-validate-orca-orchestration-restart-hal`):
+1. **Orchestration restart and retry semantics** (`orch-validate-orca-orchestration-restart-hal`):
    establish persistence of messages, tasks, gates,
    and dispatches across a runtime restart; retry one dispatch and verify that the stale dispatch
    cannot complete the task.
-3. **Automation execution semantics** (`orch-validate-orca-automation-semantics-uzb`): in a
+2. **Automation execution semantics** (`orch-validate-orca-automation-semantics-uzb`): in a
    disposable repo/worktree, validate disabled-first setup,
    precheck skip behavior, existing-workspace session reuse, fresh-session fallback, missed-run
    grace, and failure/rerun records.
+
+## Completed follow-up evidence
+
+The completed [agent handle recovery experiment](../experiments/orca-agent-handle-recovery-v1.md)
+validated agent-first and same-worktree handles across plain and configured default-tab layouts.
+Both current and legacy agent-first fields were present and equal. After a controlled runtime
+restart, pre-list probes returned `terminal_handle_stale`; the exact-worktree list returned the same
+opaque handle strings, after which a single-route send produced one prompt and one response. This
+validates the sequence, not a causal re-registration mechanism.
+
 ## Sources
 
 Local and installed sources reviewed on 2026-07-23:
@@ -318,6 +325,9 @@ Local and installed sources reviewed on 2026-07-23:
 - Orca 1.4.151-rc.1 source commit
   [`1648251`](https://github.com/stablyai/orca/commit/1648251fb82fed419bb52231177de91a2b45a185),
   its locked disposable development build, and focused upstream CLI test suites.
+- Orca 1.4.151-rc.1 source commit
+  [`7ab6014`](https://github.com/stablyai/orca/commit/7ab601487c2e4c05b7067a5157e395300a0bdc0c)
+  and the isolated agent handle recovery experiment.
 
 Current official sources reviewed on 2026-07-23:
 
