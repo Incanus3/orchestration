@@ -12,11 +12,52 @@
 - `~/.agents/README.md` and `skillset --help` — Current `skillset` lifecycle, projection model, and safety behavior.
 - `~/.agents/docs/guides/skillset-comparison.md` — Existing qualitative comparison of the Obra, Osmani, and Pocock collections.
 
-## Candidate inventories inspected but not reviewed
+## Notes promotion inventory
 
-- `~/Notes/Pocitace/AI/Resources.md` — Broad AI resource collection; use for candidate discovery, not as settled guidance.
-- `~/Notes/Pocitace/AI/tools/Main.md` — Short catalog of candidate AI services and tools; use only as an intake list.
-- `~/Notes/Pocitace/AI/tools/Beads.md` — Collected Beads references; use for historical context and source links, while current `br` machine-readable help governs installed behavior.
+The 11 Markdown files under `~/Notes/Pocitace/AI` were screened for promotion candidates on
+2026-07-24. Screening identifies possible evidence; it does not fact-check a note or promote its
+claims. Only sources listed under reviewed foundation sources above may ground current guidance
+without another review.
+
+### Priority review candidates
+
+- `~/Notes/Pocitace/AI/Agent Client Protocol (ACP).md` — Substantive synthesis with links to the ACP
+  specification and Auggie documentation; review it against current primary sources when
+  re-evaluating the Auggie ACP agent-backend direction. Protocol and product capabilities remain
+  volatile.
+- `~/Notes/Pocitace/AI/tools/beads-skill-configuration-conversation.md` — Historical conversation
+  capturing task-persistence rationale and a preference to surface ready work while preserving the
+  operator's choice of what to start; use as input to `orch-evaluate-br-conventions-fzs`, not as
+  current configuration or evidence of installed `br` behavior.
+- `~/Notes/Pocitace/AI/Resources.md` — Broad collection whose sections on AI-native engineering,
+  agent loops, and multi-agent orchestration contain candidate evidence about intent, verification,
+  delegation, issue-driven orchestration, and stop rules. Review the linked primary or authoritative
+  sources selectively when a concrete workflow decision needs them; do not review or promote the
+  collection wholesale.
+
+### Context-dependent intake sources
+
+- `~/Notes/Pocitace/AI/tools/Skills.md` — Candidate skill collections and a historical installed-skill
+  snapshot; use for gap-driven skill evaluation, while live `skillset` state and the Agents
+  repository remain authoritative.
+- `~/Notes/Pocitace/AI/tools/Coding agents.md` — Broad, partly subjective catalog of agent clients,
+  runtimes, and orchestration interfaces; use to seed a bounded comparison, then verify current
+  product behavior and pricing.
+- `~/Notes/Pocitace/AI/tools/Ralph-tui.md` — Environment-specific setup notes for a Beads-backed agent
+  loop; use only when comparing that execution model with the current Orca and `br` workflow, and
+  re-check every command before use.
+- `~/Notes/Pocitace/AI/tools/Main.md` — Short catalog of candidate AI services and tools; use only as
+  an intake list.
+- `~/Notes/Pocitace/AI/tools/Beads.md` — Collected Beads references; use for historical context and
+  source links, while current `br` machine-readable help governs installed behavior.
+
+### Deferred sources
+
+- `~/Notes/Pocitace/AI/tools/OpenClaw.md` — Hosting, tool, model, benchmark, and pricing notes with
+  high volatility and no current repository decision to inform; leave unreviewed until an explicit
+  OpenClaw evaluation is selected.
+- `~/Notes/Pocitace/AI/tools/For office work.md` — Unannotated product link list with no current
+  workflow decision to inform; leave unreviewed.
 
 ## Source discipline
 
