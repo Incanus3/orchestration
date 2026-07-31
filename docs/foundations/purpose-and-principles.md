@@ -32,7 +32,8 @@ It references rather than absorbs raw personal notes, external task state, and O
 5. **Evidence before completion.** Define what proves an outcome and let verification reject weak results.
 6. **Maker and grader diverge with risk.** Use a fresh or independent verifier for consequential work.
 7. **Parallelism requires boundaries.** Delegate only separable work and give writable artifacts one owner.
-8. **State outlives sessions.** Decisions, results, and next actions must survive conversation loss.
+8. **State outlives sessions.** Important decisions, results, and next actions needed for recovery
+   must survive conversation loss.
 9. **Ratchet from failure.** Turn repeated mistakes into the smallest durable rule, check, example, or tool.
 10. **Earn automation.** Test a process manually and measure its friction before encoding it.
 11. **Describe roles, not people.** Keep authored guidance reusable by expressing authority and

@@ -6,9 +6,11 @@
 
 ## Purpose
 
-Keep meaningful operating knowledge, decisions, research progress, and process improvements from
-remaining only in a conversation or runtime context. Capture the durable result in its existing
-canonical owner whenever possible; do not create a transcript archive or duplicate live state.
+Keep meaningful learnings, decisions, conclusions, guidance, research progress, evidence, and other
+relevant information worth retaining beyond the current work from remaining only in planning
+context, a conversation, task state, a handoff, or runtime state. Every such result must have a
+canonical owner under `docs/`, outside `docs/handoffs/`. Do not create a transcript archive or
+duplicate live state.
 
 This is an implicitly triggered, manually executed workflow. Agents run it as part of the work that
 produces the information without waiting for a separate request. It is not a scheduled or unattended
@@ -33,24 +35,27 @@ promoting it.
 
 ## Workflow
 
-1. **Identify the durable delta.** State what became known, changed, was decided, or remains open.
-   Separate facts, proposals, experiments, and accepted practice.
+1. **Identify the worth-keeping delta.** State what became known, changed, was decided, or remains
+   open and is relevant beyond the current work. Separate facts, proposals, experiments, and
+   accepted practice.
 2. **Find the canonical owner.** Descend through the root and scoped indexes to the smallest relevant
-   document. Follow the [persistence policy](../foundations/persistence-policy.md) for destination and
-   authority rules.
+   document under `docs/`, outside `docs/handoffs/`. Follow the
+   [persistence policy](../foundations/persistence-policy.md) for destination and authority rules.
 3. **Update rather than duplicate.** Revise the existing canonical document when its responsibility
    is unchanged. Add a decision when accepted direction or historical rationale must survive. Link to
    external or live authorities instead of copying their mutable state.
 4. **Preserve navigation.** When files or child directories are added, removed, renamed, or change
    purpose, walk back through the index path and update every affected `INDEX.md`. Leave an ancestor
    unchanged when its one-line routing entry remains accurate.
-5. **Route executable state.** Update repository-local `br` work for bounded actions and
-   dependencies. Update the indexed handoff when the workstream remains unfinished; remove it when
-   the workstream completes. Identify Taskman-level commitments for operator routing until Taskman
-   has a supported operational interface.
-6. **Verify the capture.** Check that the durable claim has evidence, links resolve, indexes route to
-   the correct owner, accepted and provisional guidance are distinguishable, and modified authored
-   guidance uses roles rather than personal identities.
+5. **Update execution and resume state.** Update repository-local `br` work for bounded actions,
+   dependencies, claims, and compact execution evidence. Update the indexed handoff with only the
+   short-lived resume delta when the workstream remains unfinished; remove it when the workstream
+   completes. Link both to canonical documents rather than storing durable information only in task
+   comments, close reasons, or the handoff. Identify Taskman-level commitments for operator routing
+   until Taskman has a supported operational interface.
+6. **Verify the capture.** Check that each retained claim has evidence, links resolve, indexes route
+   to the correct owner, accepted and provisional guidance are distinguishable, and modified
+   authored guidance uses roles rather than personal identities.
 
 Capture important information immediately when delay risks losing it. Otherwise complete this
 workflow during the closeout stage of the [session lifecycle](session-lifecycle.md).
@@ -65,6 +70,7 @@ treat the failure as a trigger to repair this workflow, the owning document, or 
 
 ## Stop condition
 
-Stop when the meaningful delta is present in one canonical owner, affected navigation and task or
-handoff state are current, evidence and uncertainty are explicit, and no durable result is known to
-exist only in chat or runtime state.
+Stop when every relevant delta worth retaining beyond the current work has one canonical owner
+under `docs/` outside `docs/handoffs/`, affected navigation and task or handoff state are current,
+evidence and uncertainty are explicit, and no such result is known to exist only in planning
+context, chat, task state, a handoff, or runtime state.

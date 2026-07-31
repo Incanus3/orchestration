@@ -37,7 +37,12 @@ a change to canonical practice. Use these meanings when applying persistence and
 
 ## Persistence and navigation
 
-- Persist durable findings and decisions in their canonical documents; do not copy chat transcripts.
+- Follow the [session lifecycle](docs/workflows/session-lifecycle.md) for every material session,
+  from orientation and task bounding through verification and closeout.
+- Persist meaningful learnings, decisions, conclusions, guidance changes, and other relevant
+  information worth keeping beyond the current work in their canonical owners under `docs/`,
+  outside `docs/handoffs/`. Reserve `br` for executable task state and handoffs for short-lived
+  resume delta; do not copy chat transcripts.
 - Treat meaningful new learning, decisions, research progress, and workflow or tooling changes as an
   implicit trigger for the [knowledge-capture workflow](docs/workflows/knowledge-capture.md). Run it
   as part of the current work without waiting for a separate request; it is not a scheduled loop.
@@ -69,7 +74,7 @@ See [docs/workflows/delegation-and-verification.md](docs/workflows/delegation-an
 
 - Use the repository-local `br` workspace for session-scale tasks, dependencies, and evidence.
 - Run `br robot-docs guide` when detailed or current CLI procedure is needed.
-- Before the first version-control operation, run `but status --format json`. If it identifies a
+- Before the first version-control operation, run `but status --json`. If it identifies a
   workspace, use `but` for version-control operations. Otherwise use Jujutsu when `.jj/` exists,
   and Git only as the fallback.
 - Do not create internal-tool-named documentation paths. Put project design specifications under

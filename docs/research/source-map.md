@@ -22,6 +22,13 @@
 - `~/.agents/README.md` and `skillset --help` — Current `skillset` lifecycle, projection model, and safety behavior.
 - `~/.agents/docs/guides/skillset-comparison.md` — Existing qualitative comparison of the Obra, Osmani, and Pocock collections.
 
+## Reviewed supporting sources
+
+- `~/Notes/Pocitace/AI/tools/beads-skill-configuration-conversation.md` — Historical
+  conversation reviewed on 2026-07-31 for the intent to surface ready work while preserving the
+  operator's choice of what to start; not evidence of current configuration or installed `br`
+  behavior.
+
 ## Notes promotion inventory
 
 The 11 Markdown files under `~/Notes/Pocitace/AI` were screened for promotion candidates on
@@ -35,10 +42,6 @@ without another review.
   specification and Auggie documentation; review it against current primary sources when
   re-evaluating the Auggie ACP agent-backend direction. Protocol and product capabilities remain
   volatile.
-- `~/Notes/Pocitace/AI/tools/beads-skill-configuration-conversation.md` — Historical conversation
-  capturing task-persistence rationale and a preference to surface ready work while preserving the
-  operator's choice of what to start; use as input to `orch-evaluate-br-conventions-fzs`, not as
-  current configuration or evidence of installed `br` behavior.
 - `~/Notes/Pocitace/AI/Resources.md` — Broad collection whose sections on AI-native engineering,
   agent loops, and multi-agent orchestration contain candidate evidence about intent, verification,
   delegation, issue-driven orchestration, and stop rules. Review the linked primary or authoritative

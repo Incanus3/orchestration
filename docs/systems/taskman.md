@@ -33,7 +33,8 @@ Until this boundary changes:
 
 ## Intended use once operational
 
-- work that matters across multiple sessions or repositories;
+- outcomes whose importance extends beyond a short repository execution cycle, including
+  cross-repository work;
 - real-world or project-level commitments;
 - human priority and lifecycle decisions;
 - relationships between durable tasks;

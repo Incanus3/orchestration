@@ -15,7 +15,7 @@ synchronization, or treat runtime events as task completion.
 - **This repository** owns curated operating knowledge, workflows, loop contracts, experiments, decisions, and repository-owned tooling.
 - **Notes** owns raw references, broad personal knowledge, and exploratory material not yet promoted here.
 - **Taskman (target authority)** owns high-level projects, commitments, relationships, human priority, and human-controlled lifecycle.
-- **`br`** owns bounded repository execution tasks, dependencies, claims, status, and completion evidence.
+- **`br`** owns bounded repository execution tasks, dependencies, claims, status, and compact completion evidence.
 - **Orca** owns live project/workspace topology, terminals, browsers, agents, orchestration, and scheduled runtime behavior.
 - **The Agents repository** owns the `skillset` implementation, named reusable skill collections,
   upstream lock metadata, activation aliases, and Codex or Claude Code exposure registrations.
@@ -38,6 +38,10 @@ aids and defer to this decision and those profiles if wording diverges.
 An outcome may have a Taskman task, several `br` issues, and one or more Orca workspaces, while its
 durable lessons live here and its source material remains in Notes. This is intentional layering, not
 duplication, as long as each layer stores only its own authority.
+
+[Decision 0008](0008-minimal-br-workflow-conventions.md) clarifies that meaningful information worth
+retaining beyond current execution belongs in canonical documentation rather than only in `br`
+comments or close reasons.
 
 Integrations begin read-only when possible. Writes across boundaries require explicit ownership,
 idempotency, error handling, and a decision about which human checkpoints remain.

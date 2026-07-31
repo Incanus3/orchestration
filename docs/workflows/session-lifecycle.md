@@ -22,8 +22,8 @@ context disappears.
 ## 2. Bound the work
 
 Create or refine a `br` issue when work spans meaningful steps, dependencies, or sessions. A good
-handoff identifies the output, acceptance criteria, relevant context, permitted writes, forbidden
-actions, verification, and escalation rule.
+bounded task or delegated unit identifies the output, acceptance criteria, relevant context,
+permitted writes, forbidden actions, verification, and escalation rule.
 
 Choose the least autonomous mode that avoids unnecessary interruption. Do not delegate work that is
 serial, tightly coupled, or cheaper to complete directly.
@@ -44,8 +44,8 @@ The verifier must be allowed to reject completion.
 
 ## 5. Close out
 
-Run the [knowledge-capture workflow](knowledge-capture.md) for every meaningful durable delta and
-follow [the persistence policy](../foundations/persistence-policy.md):
+Run the [knowledge-capture workflow](knowledge-capture.md) for every relevant delta worth retaining
+beyond the current work and follow [the persistence policy](../foundations/persistence-policy.md):
 
 1. update canonical knowledge and decisions;
 2. update affected indexes;
@@ -54,11 +54,11 @@ follow [the persistence policy](../foundations/persistence-policy.md):
 5. record evidence and uncertainty;
 6. check modified authored artifacts for person-specific language and express authority through the
    roles defined by [decision 0006](../decisions/0006-person-agnostic-guidance.md);
-7. refresh the target plus remote branch and review state, then choose a new purpose-named branch or
-   confirm that an existing open branch is appropriate;
-8. commit and push ready work on the reviewable branch, report whether it is ready to land, and leave
-   the target branch unchanged unless the repository operator explicitly requests landing or an
-   accepted repository auto-land policy authorizes it;
+7. when publication is authorized, refresh the target plus remote branch and review state, then
+   choose a new purpose-named branch or confirm that an existing open branch is appropriate;
+8. commit ready work when appropriate, but push or open a review only with explicit operator
+   authorization or an accepted publication policy; report whether the branch is ready to publish
+   or land, and leave the target branch unchanged unless landing is separately authorized;
 9. summarize the achieved outcome and remaining next actions.
 
 Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint

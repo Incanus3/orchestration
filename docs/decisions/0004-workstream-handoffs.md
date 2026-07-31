@@ -39,8 +39,8 @@ workstreams are in progress; otherwise they fill the overview to at most eight w
 Handoffs contain only the resume delta and links to durable authorities. They do not replace `br`,
 Taskman when available, specifications, decisions, workflows, experiment evidence, or version-control
 inspection. Update a workstream's file in place across sessions. After completion, harvest remaining
-durable information, update authoritative state, and delete the handoff and index entry; do not create
-an archive by default.
+relevant information worth retaining, update authoritative state, and delete the handoff and index
+entry; do not create an archive by default.
 
 ## Consequences
 

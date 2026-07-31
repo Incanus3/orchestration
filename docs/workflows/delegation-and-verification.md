@@ -1,5 +1,7 @@
 # Delegation and verification
 
+**Status:** Accepted current workflow
+
 ## Delegation test
 
 Delegate when the work is bounded, independently useful, can be explained with a compact context

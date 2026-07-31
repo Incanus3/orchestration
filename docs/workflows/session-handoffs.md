@@ -1,6 +1,6 @@
 # Session handoffs
 
-**Status:** Current workflow by [decision 0004](../decisions/0004-workstream-handoffs.md)
+**Status:** Accepted current workflow by [decision 0004](../decisions/0004-workstream-handoffs.md)
 
 ## Purpose and boundary
 
@@ -55,7 +55,8 @@ the appropriate issue or document and link it.
 
 ## `$handoff` procedure
 
-1. Harvest durable facts, decisions, evidence, and follow-ups into their authoritative locations.
+1. Harvest meaningful facts, decisions, evidence, and follow-ups worth retaining into their
+   authoritative locations.
 2. Resolve the explicit slug or current workstream; never overwrite an unrelated handoff.
 3. Create or update `docs/handoffs/<slug>.md` with only the resume delta.
 4. Add or update its one-line entry in `docs/handoffs/INDEX.md`.
@@ -129,6 +130,7 @@ ready bead is not a conflict by itself because focus and task readiness describe
 
 ## Completion and cleanup
 
-When the workstream completes, first persist any remaining durable information and close or update its
-authoritative tasks. Then delete the handoff and its index entry in the same change. Keep a completed
-handoff only when a specific recovery need exists; use a canonical document for historical rationale.
+When the workstream completes, first persist any remaining relevant information worth retaining and
+close or update its authoritative tasks. Then delete the handoff and its index entry in the same
+change. Keep a completed handoff only when a specific recovery need exists; use a canonical document
+for historical rationale.

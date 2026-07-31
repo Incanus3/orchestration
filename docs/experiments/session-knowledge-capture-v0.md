@@ -125,9 +125,10 @@ After Run 4, comparison with the preceding workstreams showed that several techn
 had been landed automatically, while the final branch remained open after an explicit instruction to
 commit and push. Human review established that the earlier landings conflated readiness with
 authorization. [Decision 0005](../decisions/0005-explicit-branch-landing.md) now requires agents to
-commit and push ready branches, report landability, and update the target branch only after an
-explicit request or under an accepted repository auto-land policy. This is additional closeout
-evidence from the completed trial, not a sixth qualifying run.
+separate technical readiness from publication and landing authority. Its 2026-07-31 amendment
+requires explicit authorization or an accepted policy before publication as well as a separate
+landing authorization. This is additional closeout evidence from the completed trial, not a sixth
+qualifying run.
 
 Reviewing that decision exposed a second portability failure: several authored artifacts named the
 original operator as the permanent gatekeeper. [Decision 0006](../decisions/0006-person-agnostic-guidance.md)

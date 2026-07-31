@@ -33,6 +33,20 @@ store it there. When uncertain, propose the routing rather than silently duplica
 
 ## What to persist
 
+Meaningful learnings, decisions, conclusions, guidance changes, evidence syntheses, constraints, and
+other relevant information worth keeping beyond the current work must have clear canonical owners
+under `docs/`, outside `docs/handoffs/`. Information is worth keeping when it can materially affect
+future decisions, behavior, authority, verification, recovery, or resumption. This applies whether
+the information first appears in a conversation, plan, `br` issue, issue comment, handoff, command
+result, or implementation session. Root guidance and indexes may summarize or route to that owner,
+but they must not be the only place where the information is preserved.
+
+If no suitable owner exists, create one in the appropriate `docs/` category only when the
+information establishes a genuinely new responsibility; otherwise update the existing canonical
+document. Keep executable state in `br`, runtime state in Orca, raw sources in their owning source
+library, and short-lived resume delta in `docs/handoffs/`. Those systems may link to durable
+information but do not replace its canonical documentation.
+
 - new facts that change how a system should be used;
 - decisions and the rejected alternatives that matter later;
 - experiment hypotheses, observations, evidence, and conclusions;
@@ -47,8 +61,9 @@ with no expected future value, or complete chat transcripts.
 
 Before declaring material work complete:
 
-1. Run the [knowledge-capture workflow](../workflows/knowledge-capture.md) for meaningful durable
-   findings and update their canonical owner.
+1. Run the [knowledge-capture workflow](../workflows/knowledge-capture.md) for relevant information
+   worth retaining from planning or execution and update its canonical owner under `docs/`, outside
+   `docs/handoffs/`.
 2. Record a decision if accepted direction or ownership changed.
 3. Update every affected parent `INDEX.md`.
 4. Create or update `br` issues for bounded follow-up work and dependencies.
@@ -59,7 +74,8 @@ Before declaring material work complete:
    attribution is necessary.
 9. Summarize the outcome, not the conversation.
 
-If nothing durable was learned, it is valid to make no documentation change.
+If nothing relevant was learned that is worth retaining beyond the current work, it is valid to make
+no documentation change.
 
 ## Supersession
 
