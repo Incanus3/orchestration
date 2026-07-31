@@ -24,7 +24,10 @@ It references rather than absorbs raw personal notes, external task state, and O
 
 1. **Curate, do not accumulate.** Preserve conclusions, evidence, and useful provenance rather than transcripts or indiscriminate copies.
 2. **One authority per fact.** Name the system of record and link to it; avoid competing canonical versions.
-3. **Progressive disclosure.** Indexes route agents to the smallest sufficient context.
+3. **Progressive disclosure.** Entry points, always-loaded instructions, and indexes state the
+   trigger, purpose, and link needed to route agents to the smallest sufficient context. Keep
+   conditional procedures and operational detail in the referenced canonical owner; do not copy
+   them into always-loaded surfaces merely to improve discoverability.
 4. **Judgment remains scarce.** Automate execution before automating consequential choices.
 5. **Evidence before completion.** Define what proves an outcome and let verification reject weak results.
 6. **Maker and grader diverge with risk.** Use a fresh or independent verifier for consequential work.

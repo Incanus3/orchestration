@@ -36,6 +36,21 @@ uses advisory locks for management and delegated upstream commands. Managed coll
 upstream `.skill-lock.json` metadata; manual collections have a `.skillset-manual` marker and are
 maintained directly.
 
+## Managed-skill authority
+
+Treat a skill inside a managed collection as a replaceable projection, not an authoritative working
+copy. Its `.skill-lock.json` entry identifies the owning upstream source, and a later delegated
+`skillset skills update` may replace local content. Inspect managed files when diagnosing behavior,
+but do not edit them directly or treat a clean local patch as durable.
+
+Refresh managed content through `skillset` while the intended collection is active. When the skill
+belongs to another tool that exposes a build-matched contract, such as Orca's
+`skills get <topic> --full --json`, consult that contract at the point of use because the projected
+collection may lag the installed runtime. Make lasting behavior changes in the upstream owning
+repository or its supported contribution path. This orchestration repository may record
+cross-system operating guidance, evidence, and routing rules, but must not maintain a competing copy
+of an upstream-managed skill.
+
 ## Skillset catalog
 
 | Skillset | Maintenance | Intended use |

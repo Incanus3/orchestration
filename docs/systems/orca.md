@@ -12,7 +12,10 @@ that runtime should be used; it does not mirror live terminal or browser state i
 For the installed command and lifecycle model, see the reviewed
 [Orca CLI capability map](../research/workspace-runtime-capability-map.md). Re-check
 `orca agent-context --json` and the build-matched `orca skills get <topic> --full --json` after an
-Orca update; root help and globally projected skill files can lag the installed machine contract.
+Orca update; use `orca-ide` instead on Linux outside an Orca-managed terminal. Root help and
+globally projected skill files can lag the installed machine contract. Treat projected Orca skills
+as managed copies: inspect them when diagnosing behavior, but do not edit them directly. Refresh
+them through their manager and make durable behavior changes in the upstream Orca source.
 
 ## Use Orca for
 
@@ -34,6 +37,21 @@ A full handoff transfers ownership and stops monitoring. Supervised orchestratio
 coordinator responsibility and requires task/dispatch tracking. Use direct terminal input only when
 task provenance, blocking ask/reply, and completion authority are unnecessary.
 
+For supervised agent work, prefer the composed worker lifecycle over manual terminal control:
+create or bind an orchestration Run, create the Task, start it with `orchestration worker-start`,
+observe it with `worker-show` or bounded `worker-read`, and wait for Dispatch-scoped completion
+mail. Use `worker-stop` to fence and stop that exact supervised agent terminal, or `worker-abandon`
+to fence lifecycle authority without claiming that the process stopped. The low-level
+`terminal create` plus `dispatch --inject` path remains a fallback for custom launch arguments or
+topology that `worker-start` cannot express.
+
+Choose the lifecycle before starting work. `worker-start --terminal <handle>` can reuse an idle
+existing agent, but it must not be used to retroactively label already-running untracked work as
+orchestrated or to inject the same task twice. If a requester adds supervision after a full-handoff
+prompt has begun, either describe the current attempt honestly as terminal-observed or, when safe
+and authorized, start a fresh tracked validation or retry. Future supervised requests should use
+the composed worker lifecycle from the outset.
+
 Keep one owner for each writable artifact. Use the task/specification system for intent, `br` for the
 execution graph, and Orca for execution placement.
 
@@ -46,6 +64,19 @@ the freshly listed route. In the completed experiment, subsequent calls succeede
 returned opaque handle string was unchanged. Do not use lexical equality as freshness evidence or
 send through both references. See the completed
 [agent handle recovery experiment](../experiments/orca-agent-handle-recovery-v1.md).
+
+For direct terminal prompts, a successful `terminal send --text <prompt> --enter` response confirms
+input delivery to the terminal, not agent acceptance of the prompt. On Orca 1.4.162 with Codex
+0.146.0, one accepted send pasted the prompt into the composer without submitting it. Read the
+terminal after delivery and confirm that the prompt moved into the conversation transcript or that
+agent work began. If the exact prompt remains in the composer, send an enter-only input and re-read;
+do not resend the prompt text.
+
+Treat `terminal wait --for tui-idle` as an instantaneous terminal condition, not task-completion
+authority. During the same observed run it became true briefly between agent tool calls while the
+task was still active. For supervised direct-terminal work, require the agent's final response and a
+stable ready state before reporting completion. Use structured orchestration when completion must
+be represented by durable task and dispatch state rather than terminal observation.
 
 Orchestration task and dispatch IDs, not terminal handles alone, authorize lifecycle events such as
 `worker_done`. Browser element references are narrower still: they are scoped to a snapshot and must

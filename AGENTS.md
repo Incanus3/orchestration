@@ -78,5 +78,7 @@ See [docs/workflows/delegation-and-verification.md](docs/workflows/delegation-an
 ## Environment guidance
 
 - When working inside Orca, prefer its embedded browser for browser inspection and interaction.
+- Before starting, handing off to, supervising, or monitoring an agent through Orca, read
+  [docs/systems/orca.md](docs/systems/orca.md).
 - Prefer `gpt-5.6-sol` for planning and `gpt-5.6-terra` for implementation. Prompt once at a phase
   transition when the active model differs; an explicit user choice overrides the preference.
