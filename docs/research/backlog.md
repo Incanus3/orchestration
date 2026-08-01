@@ -11,9 +11,6 @@ they remain discoverable even when individual issues are completed or replaced.
 
 - Promote the locally validated Orca manual dispatch retry patch upstream, then recheck the
   two-context cleanup and public history contract in a packaged runtime (`orch-fru`).
-- Validate disabled-first automation creation, precheck skips, existing-workspace session reuse,
-  fresh-session fallback, missed-run grace, and rerun evidence in a disposable workspace
-  (`orch-validate-orca-automation-semantics-uzb`).
 - Determine which stable, deterministic knowledge-capture or retrieval checks merit a reusable skill
   or script without turning the workflow into scheduled execution.
 - Compare direct Orca agent handoffs with supervised orchestration for bounded research and implementation.

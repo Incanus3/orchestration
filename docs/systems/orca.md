@@ -105,6 +105,14 @@ On Linux outside an Orca-managed terminal, use `orca-ide`; bare `orca` can resol
 screen reader. Prefer `--json`, branch on structured error codes, and use explicit selectors for
 remote targets.
 
+On Orca 1.4.162, an explicit `automations run` executed while the automation was disabled, and
+manual runs bypassed the configured precheck. Treat manual execution as a separate operator gate;
+neither disabled state nor a precheck makes it inert. Scheduled precheck failures recorded
+`skipped_precheck` without creating a terminal. Existing-workspace
+`--reuse-session` reused a live automation terminal and created a fresh terminal when the prior one
+was closed. See the completed [automation semantics
+experiment](../experiments/orca-automation-semantics-v1.md).
+
 Treat root help as an orientation surface, not a complete command inventory. Use `agent-context` for
 enumeration and inspect each command's `argumentMode` before probing help: `parsed` commands
 intercept `--help` locally, while `passthrough` commands own every trailing argument and must be

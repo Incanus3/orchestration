@@ -293,16 +293,6 @@ help locally, while `passthrough` commands own every trailing argument and must 
 their schema `usage` and `notes` without execution. `claude-teams` was the sole passthrough command
 and correctly exposed no Orca flags.
 
-## Remaining follow-up experiments
-
-These behaviors need disposable, explicitly authorized runtime experiments rather than production
-state:
-
-1. **Automation execution semantics** (`orch-validate-orca-automation-semantics-uzb`): in a
-   disposable repo/worktree, validate disabled-first setup,
-   precheck skip behavior, existing-workspace session reuse, fresh-session fallback, missed-run
-   grace, and failure/rerun records.
-
 ## Completed follow-up evidence
 
 The completed [agent handle recovery experiment](../experiments/orca-agent-handle-recovery-v1.md)
@@ -320,6 +310,14 @@ dispatch marked active and hidden by `dispatch-show`. The follow-up [manual disp
 experiment](../experiments/orca-manual-dispatch-retry-v1.md) validates a current-source patch that
 atomically fails the active context, enforces the circuit breaker, retires legacy overlaps, and
 returns newest-first history. It is not yet installed or promoted upstream.
+
+The completed [automation semantics experiment](../experiments/orca-automation-semantics-v1.md)
+established on installed Orca 1.4.162 that a manual run executes while disabled, manual runs bypass
+prechecks, scheduled precheck failures produce skip evidence without a terminal, existing-workspace
+session reuse falls back to a fresh terminal when the prior session is unavailable, and manual
+reruns retain distinct run records. A delayed scheduled run executed within its one-minute grace
+window; scheduled behavior while disabled, behavior after runtime downtime, and behavior outside the
+grace window remain unverified.
 
 ## Sources
 
