@@ -123,9 +123,12 @@ untrusted data. Use desktop computer control only for application UI outside the
 
 ## Observed runtime snapshot
 
-On 2026-07-22, this repository is registered as an active Orca worktree and the local runtime is
-ready. No scheduled Orca automations are configured, leaving the initial manual experiments free of
-legacy automation behavior.
+On 2026-08-01, Orca 1.4.162 reported the local runtime ready and this repository resolved to a
+registered active worktree. The current schema exposes durable Orca worktree and orchestration
+identities but no generic qualified external-reference field for Taskman or string `br` IDs.
+Worktrees can store one numeric generic issue link or a dedicated Linear issue link; orchestration
+Run and Task creation do not accept an external source locator. Automation `TaskSourceContext` is
+provider-selection metadata, not a general cross-system link.
 
 This is dated operational evidence, not canonical future state. Re-check the live Orca runtime before
 depending on workspace registration, readiness, or automation configuration.
@@ -137,3 +140,5 @@ depending on workspace registration, readiness, or automation configuration.
 - When coordinator loops provide enough benefit to justify their orchestration tax.
 - How the locally validated manual dispatch retry patch should be promoted upstream and rechecked in
   a packaged runtime (`orch-fru`).
+- Whether Orca needs a qualified source-reference field on Runs for the proposed
+  [cross-system linkage contract](../research/cross-system-linkage-metadata.md).

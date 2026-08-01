@@ -113,4 +113,6 @@ automatic completion propagation until separately designed and tested.
 
 ## Open integration questions
 
-- How Orca orchestration task state should reference rather than duplicate `br` issue state.
+- How Orca orchestration task state should reference rather than duplicate `br` issue state. The
+  current [cross-system linkage proposal](../research/cross-system-linkage-metadata.md) assigns
+  attempt references to `br` but remains non-operational pending supported structured fields.

@@ -6,7 +6,6 @@ they remain discoverable even when individual issues are completed or replaced.
 ## Near term
 
 - Define the minimum Taskman CLI contract needed for agent-safe management of projects, lists, and tasks before treating Taskman as an operational system of record.
-- Define the minimal metadata connecting a Taskman task, one or more `br` issues, and an Orca workspace without duplicating their state.
 
 ## After manual workflow evidence
 
@@ -23,6 +22,9 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## Later integration questions
 
+- Validate the proposed [cross-system linkage metadata](cross-system-linkage-metadata.md) after
+  Taskman and Orca expose the required qualified-reference interfaces, then decide whether to accept
+  its ownership and reconciliation contract.
 - Re-evaluate the documented Auggie ACP agent-backend direction and design Orca's role before implementing agent-session integration.
 - Decide whether Taskman should link Orca workspaces, agent sessions, or only stable result references.
 - Define event and synchronization semantics before any bidirectional Taskman/`br` integration.

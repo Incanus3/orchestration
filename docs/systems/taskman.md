@@ -12,16 +12,22 @@ implementation is not yet capable of serving as the operational system of record
 
 ## Current implementation boundary
 
-As of 2026-07-22, Taskman supports only:
+As of 2026-08-01, Taskman's reviewed local checkout supports:
 
-- listing projects;
-- creating a project with a name and directory;
-- selecting a project and showing its direct tasks, without lists;
-- creating a task with only a name.
+- listing and creating Projects;
+- selecting a Project and showing its direct Tasks, without Lists;
+- creating a direct Task;
+- opening a Project-scoped canonical Task URL; and
+- editing Task title, description, lifecycle status, priority, and optional due date-time.
 
-Lists, meaningful task attributes and lifecycle management, and an agent-facing management interface
-are not implemented. Taskman is therefore not yet usable for real task storage or management in this
-orchestration ecosystem. Re-check its repository and running behavior before treating any additional
+The focused context and LiveView suite passed with 35 tests. These changes are on an applied
+GitButler review stack whose newest commit is
+`7ab7a7e220f341747189f9f392a5e6cae7eed012`, not on the checkout's upstream base.
+
+Lists, Task relationships, Agent Session records, deletion, and an agent-facing management interface
+remain unimplemented. The router exposes no API and the project exposes no supported CLI. Taskman is
+therefore still not usable for real task storage or management in this orchestration ecosystem.
+Re-check its repository, publication state, and running behavior before treating any additional
 feature as available.
 
 Until this boundary changes:
@@ -74,3 +80,8 @@ high-level commitments unless those actions are explicitly delegated.
 - How Taskman tasks should reference Orca workspaces or orchestration runs without becoming the runtime.
 - Whether and how a Taskman task should map to one or more repository-local `br` issues.
 - Which task events should eventually trigger discovery without silently changing task state.
+
+The current qualified-reference proposal is recorded in
+[minimal cross-system linkage metadata](../research/cross-system-linkage-metadata.md). It remains
+non-operational until Taskman has a supported interface and the write and reconciliation contract is
+accepted.
