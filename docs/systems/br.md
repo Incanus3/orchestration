@@ -103,6 +103,29 @@ any unresolved limitation or tracked follow-up. The wording is guidance rather t
 template. Run `br sync --flush-only` and keep the resulting `.beads` change with the repository
 changes that satisfy the issue.
 
+### Diagnostic caveats in `br` 0.2.19
+
+These observations apply to `br` 0.2.19 at
+[commit `d91e89d`](https://github.com/Dicklesworthstone/beads_rust/commit/d91e89df6a35265f9f5aad00016c4d5a96921327)
+and should be re-tested after an upgrade.
+
+- The earlier `base_jsonl.missing_post_flush` warning no longer reproduces in an in-sync workspace:
+  a dirty `br sync --flush-only` now creates the merge anchor. A related real failure remains.
+  Mutating commands can auto-flush `issues.jsonl`; a following explicit flush then takes its no-op
+  path and does not refresh an existing stale `beads.base.jsonl`. `br doctor` correctly warns that
+  such an anchor is unsafe for a future three-way merge. Confirm `br sync --status --json` reports
+  healthy, synchronized state, preview the scoped repair with
+  `br doctor --repair --dry-run --only fm-state_files-base-jsonl-missing-or-stale --json`, then run
+  the same command without `--dry-run` and verify the `base_jsonl` check is `ok`.
+- Treat the age-only `.write.lock` warning as a diagnostic false positive unless actual lock
+  acquisition fails. `br` opens a persistent file without truncating or touching it and uses an
+  advisory kernel lock whose release is tied to the open file description, not to deletion of the
+  path. Normal successful commands therefore leave the file's old mtime unchanged. Do not move the
+  file merely because it is old: replacing the path while any process still holds the old inode can
+  split writers across two independent locks. A successful mutating command or a successful
+  point-in-time `flock -n .beads/.write.lock true` probe shows that the old file is not wedging the
+  workspace. Investigate processes only after a real lock timeout or acquisition error.
+
 ## Boundary with Taskman
 
 - Taskman answers: “What meaningful outcome do I intend to accomplish?”
