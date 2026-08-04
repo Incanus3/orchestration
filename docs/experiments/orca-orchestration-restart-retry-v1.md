@@ -67,7 +67,8 @@ The manual retry override exposed residual ambiguity. Direct final database evid
 - the replacement `ctx_8b71bbcd64b2` marked `completed`.
 
 The public `dispatch-show` command returned only the latest completed row, so it did not reveal the
-older still-active row. Follow-up issue `orch-fru` owns this cleanup and observability gap.
+older still-active row. The later [manual dispatch retry experiment](orca-manual-dispatch-retry-v1.md)
+confirmed the same packaged-runtime issue on Orca 1.4.163 and records the known-issue guidance.
 
 ## Conclusion
 
@@ -82,8 +83,8 @@ For Orca 1.4.152 on this Linux development-build path:
 - manually setting a dispatched task back to `ready` is not a safe general retry procedure because
   it leaves the older dispatch active and hidden from `dispatch-show`.
 
-Use runtime-managed failure handling for retries. Until `orch-fru` resolves the manual recovery
-contract, do not use `task-update --status ready` to retry an active dispatch. If the safe
+Use runtime-managed failure handling for retries. Do not use `task-update --status ready` to retry
+an active dispatch until a packaged runtime passes the documented two-context scenario. If the safe
 runtime-managed path is unavailable, stop and escalate rather than creating overlapping contexts or
 resetting runtime-global orchestration state.
 

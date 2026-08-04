@@ -9,8 +9,6 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## After manual workflow evidence
 
-- Promote the locally validated Orca manual dispatch retry patch upstream, then recheck the
-  two-context cleanup and public history contract in a packaged runtime (`orch-fru`).
 - Determine which stable, deterministic knowledge-capture or retrieval checks merit a reusable skill
   or script without turning the workflow into scheduled execution.
 - Compare direct Orca agent handoffs with supervised orchestration for bounded research and implementation.

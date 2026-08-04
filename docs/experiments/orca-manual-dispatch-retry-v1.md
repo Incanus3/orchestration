@@ -1,7 +1,8 @@
 # Orca manual dispatch retry v1
 
-**Status:** Implementation validated locally; upstream promotion pending  
+**Status:** Known issue confirmed on installed Orca 1.4.163; local fix retained as design evidence\
 **Run:** 2026-07-23  
+**Revalidated:** 2026-08-04\
 **Issue:** `orch-fru`  
 **Source:** Orca commit `8a23618310968bd3ab7ad37db89929414910d690`
 
@@ -56,13 +57,36 @@ An independent verifier found two gaps in the first implementation: circuit-brok
 manually reopened, and the CLI assumed the new history field existed on older runtimes. Both were
 repaired and covered by regression tests.
 
+## Packaged-runtime revalidation
+
+The two-context scenario was rerun against the installed Orca 1.4.163 runtime in disposable Run
+`run_6f0bf2b296e3`, using task `task_1add42fed411` and two temporary shell terminals.
+
+The defect remained:
+
+- the first dispatch, `ctx_07cc9c0fccc9`, was created normally;
+- `task-update --status ready` accepted the transition but left that dispatch marked `dispatched`;
+- replacement dispatch `ctx_9a26bb28296f` completed through a valid `worker_done`, and the task became
+  `completed`;
+- public `dispatch-show` returned only the replacement in its legacy `dispatch` field, with no
+  history field exposing the superseded context; and
+- a read-only query of the runtime database confirmed the first row remained `dispatched` while the
+  replacement row was `completed`.
+
+This revalidation used the production runtime's ordinary Run contract and did not install or execute
+the local patched checkout.
+
 ## Conclusion and limits
 
 Atomic retirement through the existing failed-state model is the smallest coherent contract. It
 keeps retry accounting, stale `worker_done` rejection, and operator recovery evidence aligned
 without adding a new command or dispatch status.
 
-This result validates the source implementation, not the installed Orca runtime. The local
-production runtime remains on the unsafe 1.4.152 behavior until a build containing the patch is
-installed. Upstream promotion and a final packaged-runtime two-context check remain required before
-current operating guidance can recommend the manual retry path without a version qualification.
+The source implementation demonstrates a coherent fix, but installed Orca 1.4.163 still has the
+unsafe manual-retry behavior. The local patch is not planned for upstream publication; retain it as
+design and regression evidence while treating the packaged behavior as a known issue.
+
+Revalidate after an installed Orca upgrade that changes orchestration behavior, or during a future
+Orca system-profile review while the issue remains open. Until a packaged runtime passes this exact
+two-context scenario, current operating guidance must not recommend `task-update --status ready` as
+a manual retry path.

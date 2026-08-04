@@ -309,7 +309,8 @@ post-re-list worker authority and stale-pair rejection. Its manual retry control
 dispatch marked active and hidden by `dispatch-show`. The follow-up [manual dispatch retry
 experiment](../experiments/orca-manual-dispatch-retry-v1.md) validates a current-source patch that
 atomically fails the active context, enforces the circuit breaker, retires legacy overlaps, and
-returns newest-first history. It is not yet installed or promoted upstream.
+returns newest-first history. Installed Orca 1.4.163 still exhibits the unsafe packaged behavior;
+the local patch is retained as design evidence and is not planned for upstream publication.
 
 The completed [automation semantics experiment](../experiments/orca-automation-semantics-v1.md)
 established on installed Orca 1.4.162 that a manual run executes while disabled, manual runs bypass
