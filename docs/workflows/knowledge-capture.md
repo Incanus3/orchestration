@@ -51,8 +51,9 @@ promoting it.
    dependencies, claims, and compact execution evidence. Update the indexed handoff with only the
    short-lived resume delta when the workstream remains unfinished; remove it when the workstream
    completes. Link both to canonical documents rather than storing durable information only in task
-   comments, close reasons, or the handoff. Identify Taskman-level commitments for operator routing
-   until Taskman has a supported operational interface.
+   comments, close reasons, or the handoff. Identify Taskman-level commitments for operator routing;
+   create or change them only when authorized and connected to the intended backend through a
+   current interface.
 6. **Verify the capture.** Check that each retained claim has evidence, links resolve, indexes route
    to the correct owner, accepted and provisional guidance are distinguishable, and modified
    authored guidance uses roles rather than personal identities.

@@ -5,9 +5,17 @@
 - `~/Notes/Pocitace/AI/Loop engineering.md` — Working synthesis of discovery, handoff, verification, persistence, scheduling, autonomy, failure modes, and candidate first loops; primary conceptual source for the initial operating model.
 - `~/Projects/elixir/taskman/docs/product/mvp-spec.md` — Authoritative current Taskman product role and behavior.
 - `~/Projects/elixir/taskman/docs/product/domain.md` — Authoritative Taskman domain vocabulary and human-controlled lifecycle.
-- `~/Projects/elixir/taskman/docs/product/agent-sessions.md` — Authoritative current boundary between Taskman and external agent runtimes.
-- `~/Projects/elixir/taskman/docs/planning/roadmap.md` — Current Taskman maturity and delivery direction as of 2026-07-19.
-- `br capabilities --format json` and `br robot-docs guide` — Current installed `br` contracts, safe entry points, and machine-output behavior.
+- `~/Projects/elixir/taskman/docs/product/agent-sessions.md` — Superseded historical Agent Session
+  workflow; use the current roadmap and product specification for the deferred integration boundary.
+- `~/Projects/elixir/taskman/docs/planning/roadmap.md`, `priv/taskman_cli_skill/SKILL.md`,
+  `lib/taskman/cli/registry.ex`, and `lib/taskman_web/router.ex` — Current Taskman direction and
+  checkout interface, reviewed 2026-09-26; synthesized in the
+  [Taskman and `br` capability map](taskman-br-capability-map.md).
+- Taskman checkout-local `./taskman` 0.2.0 help and leaf help — Version-specific CLI operations,
+  options, output, and exit statuses; the installed PATH escript is older.
+- `br` 0.7.0 `capabilities --format json`, `robot-docs guide`, schema and leaf help — Installed
+  command contracts, safe entry points, and machine-output behavior, reviewed 2026-09-26 and
+  synthesized in the [capability map](taskman-br-capability-map.md).
 - Orca 1.4.150 `agent-context` schema version 1, all 206 installed help surfaces, build-matched
   `orca-cli` and `orchestration` guides, read-only runtime/error probes, and the official
   [CLI reference](https://www.onorca.dev/docs/cli/reference),

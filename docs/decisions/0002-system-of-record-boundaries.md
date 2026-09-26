@@ -20,10 +20,10 @@ synchronization, or treat runtime events as task completion.
 - **The Agents repository** owns the `skillset` implementation, named reusable skill collections,
   upstream lock metadata, activation aliases, and Codex or Claude Code exposure registrations.
 
-Taskman's assignment describes the intended steady-state boundary, not a claim that its current
-implementation is ready to store operational commitments. Until its system profile records a usable
-agent-facing interface, agents should identify Taskman-level work for human routing rather than use
-the web UI indirectly, automate a browser, or manipulate Taskman's database.
+Taskman's assignment describes authority, not authorization for an agent to create commitments or
+change lifecycle state. Its current system profile records a supported authenticated CLI, subject
+to version, credential, backend, and operation checks. Agents should use that interface when
+authorized; they must not use the web UI indirectly or manipulate Taskman's database.
 
 Cross-system links should reference stable identifiers and avoid copying mutable state. No system may
 automatically mark another system's work complete until synchronization semantics, failure recovery,

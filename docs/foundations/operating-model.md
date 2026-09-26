@@ -5,8 +5,8 @@
 This repository connects five external layers without replacing them:
 
 1. Notes supplies source material and exploratory knowledge.
-2. Taskman is intended to own high-level commitments and human-controlled task state once its
-   storage model and agent-facing interface are operational.
+2. Taskman owns high-level commitments and human-controlled task state through its server-backed,
+   authenticated interface; verify the installed CLI, backend, and authorization before writing.
 3. `br` owns bounded repository execution tasks and their dependency graph.
 4. Orca owns project workspaces, terminals, browsers, agents, and runtime orchestration.
 5. The Agents repository owns the global skillset manager, named reusable skill collections, and
@@ -46,8 +46,9 @@ Use the trigger and execution model, not the presence of repeated steps, to clas
 
 ## Work lifecycle
 
-- Taskman will represent outcomes that matter beyond a short repository execution cycle; until it is
-  operational, identify such commitments for human routing rather than writing them there.
+- Taskman represents outcomes that matter beyond a short repository execution cycle. An agent
+  identifies candidate commitments for operator routing and creates them only when authorized and
+  connected to the intended backend through a current interface.
 - A local `br` issue represents one bounded piece of actionable work, including research and docs.
 - Orca provides the workspace and agent runtime used to perform the issue.
 - Repository documents preserve conclusions and operating knowledge.

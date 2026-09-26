@@ -5,7 +5,7 @@ they remain discoverable even when individual issues are completed or replaced.
 
 ## Near term
 
-- Define the minimum Taskman CLI contract needed for agent-safe management of projects, lists, and tasks before treating Taskman as an operational system of record.
+- Focus next on Taskman activity, comments, and notes: use the [verified `br` reference surface](taskman-br-capability-map.md#focused-activity-comments-and-notes-reference) to define Taskman-specific evidence, history, and human-control semantics. Verify a version-matched Taskman CLI and skill against the intended authenticated backend before operational use; the current checkout and installed executable differ.
 
 ## After manual workflow evidence
 

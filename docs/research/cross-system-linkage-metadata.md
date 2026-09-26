@@ -14,36 +14,41 @@ whole contract, so it is not authorization to implement synchronization.
 
 ## Capability refresh
 
+The 2026-08-01 observations below are a historical design snapshot. For the current Taskman CLI,
+skill, and `br` surfaces, see the [2026-09-26 capability map](taskman-br-capability-map.md). Taskman
+now has an authenticated API and CLI, but the proposed qualified external-reference and
+reconciliation contract remains unimplemented.
+
 ### Taskman
 
-The reviewed Taskman checkout at `~/Projects/elixir/taskman` has an applied GitButler review stack
-whose newest commit is `7ab7a7e220f341747189f9f392a5e6cae7eed012`. The checkout implements
-Project-scoped Task lookup and editing for title, description, lifecycle status, priority, and
+The Taskman checkout reviewed on 2026-08-01 at `~/Projects/elixir/taskman` had an applied
+GitButler review stack whose newest commit was `7ab7a7e220f341747189f9f392a5e6cae7eed012`.
+That checkout implemented Project-scoped Task lookup and editing for title, description, lifecycle status, priority, and
 optional due date-time. The focused context and LiveView suite passed with 35 tests on 2026-08-01.
 
-This capability is not on the checkout's upstream base. The current router still exposes only
-browser LiveView routes, the schema has no Lists, relationships, or Agent Session records, and no
-supported CLI or API exists. Taskman therefore remains unsuitable as an operational integration
-target. Its integer Task ID is locally useful, but no durable Taskman-installation identifier or
-qualified external-reference contract exists yet.
+That capability was not on the checkout's upstream base. At that time the router exposed only
+browser LiveView routes, the schema had no Lists, relationships, or Agent Session records, and no
+supported CLI or API existed. Taskman was therefore unsuitable as an operational integration
+target at that time. Its integer Task ID was locally useful, but no durable Taskman-installation
+identifier or qualified external-reference contract existed.
 
 ### `br`
 
-`br` 0.2.19 exposes exact string issue IDs and repository-local dependency and lifecycle state.
+`br` 0.2.19 exposed exact string issue IDs and repository-local dependency and lifecycle state.
 Those IDs must be qualified by repository identity: an issue prefix alone is not a global namespace.
 `br` remains authoritative for execution state, not the high-level commitment or runtime attempt.
 
 ### Orca
 
-The live Orca 1.4.162 runtime was ready on 2026-08-01. Its current command schema exposes durable
+The live Orca 1.4.162 runtime was ready on 2026-08-01. Its command schema exposed durable
 Orca project, repository, setup, worktree, orchestration Run, Task, dispatch, and message IDs.
 Worktree IDs use the full `<repo-id>::<path>` address and are meaningful only with the owning Orca
 server or environment. Terminal handles and browser references are transient and are not linkage
 identifiers.
 
-The current worktree interface can store one numeric generic issue link or a dedicated Linear issue
-link. Orchestration Run and Task creation have no qualified external-reference field. Automation
-`TaskSourceContext` selects provider data and is not a general Taskman/`br` linkage contract.
+The worktree interface could store one numeric generic issue link or a dedicated Linear issue
+link. Orchestration Run and Task creation had no qualified external-reference field. Automation
+`TaskSourceContext` selected provider data and was not a general Taskman/`br` linkage contract.
 Consequently, neither the generic issue field, an Orca comment, nor an orchestration specification
 should be overloaded with the proposed metadata.
 
@@ -140,8 +145,9 @@ This preserves provenance without pretending that the target or its mutable stat
 
 ## Required capability before implementation
 
-1. Taskman exposes a supported CLI or API with stable instance and Task identifiers, qualified
-   external-reference fields, machine-readable reads, idempotent writes, and human lifecycle gates.
+1. Taskman's supported CLI/API is verified against the intended backend and gains stable instance
+   scope, qualified external-reference fields, idempotent link writes, and explicit human lifecycle
+   gates. Exact Task IDs and machine-readable reads already exist in the checkout.
 2. `br` exposes a supported structured reference field, or a separately accepted repository-owned
    mapping mechanism, for Orca attempt and workspace locators.
 3. Orca exposes a qualified source-reference field on Runs or another durable attempt object if
@@ -150,4 +156,3 @@ This preserves provenance without pretending that the target or its mutable stat
    one-to-many, retry, and duplicate-write behavior without lifecycle propagation.
 5. The operator accepts the resulting write ownership and reconciliation policy in a decision
    record before the proposal becomes current integration guidance.
-

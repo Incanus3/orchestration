@@ -1,11 +1,16 @@
 # Database
 *.db
 *.db-journal
-*.db-shm
-*.db-wal
+*.db-shm*
+*.db-wal*
 
 # fsqlite multi-process namespace sidecars
 *.db-fsqlite-*
+*-fsqlite-ns-gate
+*-fsqlite-ns-use
+*.fsqlite-migration-state
+*.vacuum-wal-cert*
+.br-wal-index-*/
 
 # Lock files
 *.lock

@@ -30,7 +30,7 @@ handoff.
 | Event normalization, routing contracts, generic triage, operator checkpoints, and verification rules | This repository |
 | Project architecture, domain rules, runbooks, commands, and local contribution constraints | Target project repository |
 | Reusable executable agent capabilities and personal workflow implementations | Agents repository |
-| Cross-project commitments, priority, relationships, and operator-controlled lifecycle | Taskman once operational |
+| Cross-project commitments, priority, relationships, and operator-controlled lifecycle | Taskman, after verifying its authenticated CLI/backend and the specific implemented operation |
 | Bounded repository execution tasks and evidence | Target repository's local task workspace |
 | Workspaces, agents, terminals, and current execution | Orca |
 | Original issue, message, alert, and externally visible source state | Originating external system |
