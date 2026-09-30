@@ -15,7 +15,7 @@ whole contract, so it is not authorization to implement synchronization.
 ## Capability refresh
 
 The 2026-08-01 observations below are a historical design snapshot. For the current Taskman CLI,
-skill, and `br` surfaces, see the [2026-09-26 capability map](taskman-br-capability-map.md). Taskman
+skill, and `br` surfaces, see the [current capability map](taskman-br-capability-map.md). Taskman
 now has an authenticated API and CLI, but the proposed qualified external-reference and
 reconciliation contract remains unimplemented.
 

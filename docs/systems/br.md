@@ -134,8 +134,9 @@ and should be re-tested after an upgrade.
 The mapping may be one Taskman task to many `br` issues. It should remain explicit and must not create
 automatic completion propagation until separately designed and tested.
 
-The [2026-09-26 capability map](../research/taskman-br-capability-map.md) compares installed `br`
-0.7.0 with Taskman's current checkout and identifies gaps relevant to that boundary. The
+The [current capability map](../research/taskman-br-capability-map.md) compares the `br`
+0.7.0 reference inventory, with installed 0.7.3 help spot checks, against Taskman's current checkout
+and identifies gaps relevant to that boundary. The
 `br` 0.2.19 diagnostic observations above are historical version-specific evidence, not current
 0.7.0 behavior claims. On 2026-09-26, the repository database was migrated from schema 16 to 19
 through the reviewed `br doctor migrate-schema` flow. The newer JSONL state for `orch-fru` was

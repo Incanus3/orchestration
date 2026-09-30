@@ -7,21 +7,29 @@
 - `~/Projects/elixir/taskman/docs/product/domain.md` — Authoritative Taskman domain vocabulary and human-controlled lifecycle.
 - `~/Projects/elixir/taskman/docs/product/agent-sessions.md` — Superseded historical Agent Session
   workflow; use the current roadmap and product specification for the deferred integration boundary.
-- `~/Projects/elixir/taskman/docs/planning/roadmap.md`, `priv/taskman_cli_skill/SKILL.md`,
-  `lib/taskman/cli/registry.ex`, and `lib/taskman_web/router.ex` — Current Taskman direction and
-  checkout interface, reviewed 2026-09-26; synthesized in the
+- `~/Projects/elixir/taskman/docs/planning/roadmap.md`, `docs/product/mvp-spec.md`,
+  `priv/taskman_cli_skill/SKILL.md`, `lib/taskman/cli/registry.ex`, and
+  `lib/taskman_web/router.ex` — Current Taskman direction and source interface, reviewed
+  2026-09-30 at main base `63b1b297`, including `e7a9e301` blocking links and global ID/title search;
+  synthesized in the
   [Taskman and `br` capability map](taskman-br-capability-map.md).
-- Taskman checkout-local `./taskman` 0.2.0 help and leaf help — Version-specific CLI operations,
-  options, output, and exit statuses; the installed PATH escript is older.
+- Taskman source registry, handlers, bundled skill, API controllers, focused tests, and product
+  contracts, plus checkout-local and PATH 0.2.0 executable help — Source supports blocking, Done
+  confirmation, and global search. Both executables were rebuilt and reinstalled on 2026-09-30,
+  verified byte identical, and checked for those commands and options. The installed skill was
+  refreshed from the source bundle and verified identical through the agent projections.
 - `br` 0.7.0 `capabilities --format json`, `robot-docs guide`, schema and leaf help — Installed
   command contracts, safe entry points, and machine-output behavior, reviewed 2026-09-26 and
   synthesized in the [capability map](taskman-br-capability-map.md).
+- `br` 0.7.3 version metadata and `comments`, `dep`, `ready`, `update`, `delete`, `audit log`, and
+  `search` help — 2026-09-30 spot checks;
+  the detailed comparison and disposable behavior evidence retain the dated 0.7.0 baseline.
 - Orca 1.4.150 `agent-context` schema version 1, all 206 installed help surfaces, build-matched
   `orca-cli` and `orchestration` guides, read-only runtime/error probes, and the official
   [CLI reference](https://www.onorca.dev/docs/cli/reference),
   [orchestration guide](https://www.onorca.dev/docs/cli/orchestration), and related product
   documentation reviewed on 2026-07-23 — Current command, agent-session, and coordination evidence;
-  synthesized in [the Orca CLI capability map](workspace-runtime-capability-map.md).
+  synthesized in [the Orca CLI capability map](orca-capability-map.md).
 - Orca 1.4.151-rc.1 source commit
   [`1648251`](https://github.com/stablyai/orca/commit/1648251fb82fed419bb52231177de91a2b45a185),
   its locked development build, all 205 parsed leaf-help surfaces, 24 group-help surfaces, and

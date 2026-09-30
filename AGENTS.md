@@ -87,5 +87,9 @@ See [docs/workflows/delegation-and-verification.md](docs/workflows/delegation-an
 - When working inside Orca, prefer its embedded browser for browser inspection and interaction.
 - Before starting, handing off to, supervising, or monitoring an agent through Orca, read
   [docs/systems/orca.md](docs/systems/orca.md).
-- Prefer `gpt-5.6-sol` for planning and `gpt-5.6-terra` for implementation. Prompt once at a phase
-  transition when the active model differs; an explicit user choice overrides the preference.
+- Prefer an available `sol` model at `high` reasoning effort for planning and design; use `xhigh`
+  when the work warrants deeper reasoning. Use `sol` at `medium` or `high` for substantive
+  implementation and verification, and `luna` at `max` for routine tasks. Reserve `astra` for
+  demanding primary-agent work; reasoning effort above `low` is very expensive and needs a clear
+  expected benefit. Avoid `sol` at `low` and `luna` below `max`. Follow an explicit operator
+  choice; do not prompt solely because the active model differs from these preferences.
