@@ -4,8 +4,7 @@
 **Scope:** Taskman checkout at `~/Projects/elixir/taskman`, its source-bundled skill and CLI,
 and its checkout-local and installed 0.2.0 executables; `br` 0.7.0 reference inventory with
 installed 0.7.3 help spot checks. This is an interface
-inventory and gap assessment, not a decision to make Taskman behave like a repository execution
-tracker.
+inventory and gap assessment, not a decision to adopt Taskman for repository task tracking.
 
 ## Evidence and limits
 
@@ -78,9 +77,9 @@ server/contract, and skill installation failures.
 ## Important Taskman gaps relative to `br`
 
 These are capability gaps, not an instruction to copy every `br` feature. The accepted
-[system boundary](../decisions/0002-system-of-record-boundaries.md) currently gives Taskman
-high-level commitments and `br` repository execution. On 2026-09-30, the operator identified
-Taskman as a candidate replacement for repository execution too, with multiple backends and
+[system boundary](../decisions/0002-system-of-record-boundaries.md) at the review date gave Taskman
+high-level commitments and `br` repository task tracking. On 2026-09-30, the operator identified
+Taskman as a candidate replacement for repository task tracking too, with multiple backends and
 repository binding as the next prerequisite. This migration direction does not itself migrate
 existing issues or revise lifecycle authority; those changes need a separate accepted contract.
 
@@ -198,7 +197,7 @@ links are in use rather than treating their absence as a current delivery gap.
    omit it for all states, and add `--include-descendants` for a whole-Project inventory. CLI help,
    query encoding, API parsing, and database filtering were inspected on 2026-09-30.
    The product roadmap still names record deletion next, but the operator's migration priority
-   is repository backend binding; Done and Will Not Do suffice for retained execution records.
+   is repository backend binding; Done and Will Not Do suffice for retained task records.
    Relates to stays beyond MVP.
-4. Before adopting Taskman for execution, update the accepted authority and agent lifecycle contract
+4. Before adopting Taskman for repository task tracking, update the accepted authority and agent lifecycle contract
    for that use, and decide how existing `br` issues and qualified references will be handled.

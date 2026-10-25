@@ -1,20 +1,19 @@
 # Research backlog
 
-Executable research should be represented by `br` issues. This file groups the durable questions so
+Actionable research should be represented by Taskman Tasks. This file groups the durable questions so
 they remain discoverable even when individual issues are completed or replaced.
 
 ## Near term
 
-- The operator wants Taskman to become usable for repository execution in place of `br`.
-  The next migration prerequisite is multiple configured hosts and a repository host/Project
-  binding shared by linked worktrees by default. A gitignored root file alone is insufficient.
-  The operator accepted explicit host/Project ID binding in Git's common metadata directory.
-  Separate clones retain independent choices; automatic Git URL association is excluded from
-  this increment because users may track the same repository on different Taskman instances.
-  Configuration migration and override semantics remain to be designed.
-  Record deletion is not a migration prerequisite:
-  Done and Will Not Do can retain completed and abandoned work. The accepted system boundary and
-  agent lifecycle authority still need revisiting before actual migration.
+- Taskman now tracks repository work in the migrated projects. Named hosts and authenticated
+  repository-to-Project bindings shared by linked Git worktrees are implemented; those migration
+  prerequisites are complete. Evaluate actual pickup-to-review use and remaining discovery or
+  coordination friction before adding mechanisms. The
+  [accepted tracking decision](../decisions/0009-registered-repository-task-tracking.md) owns authority;
+  the [completed migration record](taskman-task-tracking-migration.md) preserves verified cutover
+  evidence and source-qualified Task references. Orchestration Task 46 owns continuing workflow
+  evaluation; Qwazar Task 84 owns imported-scope overlap review. Their current state belongs in Taskman.
+  The [dated capability map](taskman-br-capability-map.md) preserves the earlier prerequisite assessment.
 - Taskman now delivers **Blocks / Blocked by**, the **Done** warning, and global ID/title search.
   `tasks list` already supports repeated `--status` filters. The
   [current comparison](taskman-br-capability-map.md#important-taskman-gaps-relative-to-br) keeps

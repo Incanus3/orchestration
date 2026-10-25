@@ -1,22 +1,29 @@
 # br
 
-**Status:** Accepted current practice  
+**Status:** Accepted practice only where Beads is selected; historical reference elsewhere  
 **Decision:** [0008: Adopt minimal `br` workflow conventions](../decisions/0008-minimal-br-workflow-conventions.md)  
 **Evidence:** [Minimal `br` workflow conventions](../research/br-workflow-conventions.md)
 
+**Scope:** Resolve `taskman repo show --json` first. A valid binding selects Taskman under
+[decision 0009](../decisions/0009-registered-repository-task-tracking.md). Only an explicitly unbound
+repository that retains Beads uses the task-tracking procedures below. Failed lookup, invalid binding,
+authentication failure, or unavailable backend stops affected tracker operations without fallback.
+After migration, Beads is a read-only historical archive: normal delivery must not create, claim,
+close, export, sync, repair, or otherwise mutate it. Archive maintenance needs separate authorization.
+
 ## Role and authority
 
-`br` is the repository-local, agent-oriented execution tracker. Its primary state is SQLite under
+`br` is a repository-local, agent-oriented task tracker. Its primary state is SQLite under
 `.beads/`, with JSONL export for version-controlled task-state transfer. It never performs
 version-control operations.
 
-Within this repository, `br` is authoritative for bounded executable work, dependency relationships,
-claim/status state, coordination diagnostics, and compact completion evidence. Every meaningful
+Where selected, `br` records bounded tasks, dependency relationships, claim/status state,
+coordination diagnostics, progress, and compact verification evidence. Every meaningful
 learning, decision, conclusion, guidance change, and other relevant result worth keeping beyond the
 current work belongs in its canonical owner under `docs/`, outside `docs/handoffs/`, as defined by the
 [persistence policy](../foundations/persistence-policy.md).
 
-## Use `br` for
+## Use `br` when selected for
 
 - tasks expected to fit within one session or a short sequence of sessions;
 - work decomposition and dependency ordering;
@@ -26,7 +33,7 @@ current work belongs in its canonical owner under `docs/`, outside `docs/handoff
 
 Do not turn every observation into an issue. First decide whether it is actionable.
 
-## Agent entry points
+## Agent entry points when selected
 
 ```text
 br capabilities --format json
@@ -39,7 +46,7 @@ Claim before performing tracked work, keep issue scope bounded, and close with s
 Use machine-readable output in automation. Keep `.beads` state and the repository changes that satisfy
 it together in version control.
 
-## Repository conventions
+## Repository conventions when selected
 
 ### Admission and selection
 
@@ -88,7 +95,7 @@ Every material issue states a concrete outcome, acceptance criteria, applicable 
 human gates, and links to the canonical specifications, decisions, experiments, or other documents
 needed to understand the work.
 
-Issue comments and close reasons contain compact execution and verification evidence that helps
+Issue comments and close reasons contain compact progress and verification evidence that helps
 another session resume or verify the task. They must not be the only home for meaningful learnings,
 decisions, conclusions, guidance, or other relevant information worth retaining beyond the current
 work. Persist that information in the correct canonical `docs/` owner and link it from the issue.
@@ -107,7 +114,8 @@ changes that satisfy the issue.
 
 These observations apply to `br` 0.2.19 at
 [commit `d91e89d`](https://github.com/Dicklesworthstone/beads_rust/commit/d91e89df6a35265f9f5aad00016c4d5a96921327)
-and should be re-tested after an upgrade.
+and should be re-tested after an upgrade. They are diagnostic reference, not authority to repair
+a migrated archive during normal delivery.
 
 - The earlier `base_jsonl.missing_post_flush` warning no longer reproduces in an in-sync workspace:
   a dirty `br sync --flush-only` now creates the merge anchor. A related real failure remains.
@@ -128,24 +136,24 @@ and should be re-tested after an upgrade.
 
 ## Boundary with Taskman
 
-- Taskman answers: “What meaningful outcome do I intend to accomplish?”
-- `br` answers: “What bounded executable work is ready here, and what does it depend on?”
+- In an explicitly unbound Beads repository, Taskman can track the broader commitment while `br`
+  tracks bounded tasks, status, dependencies, progress, and verification evidence.
+- In a registered clone, Taskman tracks both commitments and repository tasks. Archived Beads
+  issues provide historical source references rather than current task state or an additional writable queue.
 
-The mapping may be one Taskman task to many `br` issues. It should remain explicit and must not create
-automatic completion propagation until separately designed and tested.
+Where Beads is selected, the mapping may be one Taskman commitment to many `br` issues. Keep that
+mapping explicit. Neither cross-system links nor migration imports authorize automatic completion
+propagation; that requires a separately accepted and tested contract.
 
-The [current capability map](../research/taskman-br-capability-map.md) compares the `br`
+The [dated capability map](../research/taskman-br-capability-map.md) compares the `br`
 0.7.0 reference inventory, with installed 0.7.3 help spot checks, against Taskman's current checkout
 and identifies gaps relevant to that boundary. The
 `br` 0.2.19 diagnostic observations above are historical version-specific evidence, not current
-0.7.0 behavior claims. On 2026-09-26, the repository database was migrated from schema 16 to 19
-through the reviewed `br doctor migrate-schema` flow. The newer JSONL state for `orch-fru` was
-imported, and scoped doctor repairs refreshed the merge anchor and retired two aged July recovery
-backups. `br ready --json` succeeds, `br sync --status --json` reports healthy, synchronized state,
-and `br doctor --json` reports healthy with no warnings.
+0.7.0 behavior claims. The map also retains dated schema-migration and reconciliation evidence;
+those observations do not establish current tracker authority or archive-maintenance permission.
 
 ## Open integration questions
 
-- How Orca orchestration task state should reference rather than duplicate `br` issue state. The
+- How Orca orchestration task state should reference rather than duplicate selected-tracker state. The
   current [cross-system linkage proposal](../research/cross-system-linkage-metadata.md) assigns
   attempt references to `br` but remains non-operational pending supported structured fields.

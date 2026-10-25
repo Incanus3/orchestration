@@ -47,8 +47,13 @@ promoting it.
 4. **Preserve navigation.** When files or child directories are added, removed, renamed, or change
    purpose, walk back through the index path and update every affected `INDEX.md`. Leave an ancestor
    unchanged when its one-line routing entry remains accurate.
-5. **Update execution and resume state.** Update repository-local `br` work for bounded actions,
-   dependencies, claims, and compact execution evidence. Update the indexed handoff with only the
+5. **Update task records and resume state.** Verify this repository's Taskman binding, then read the
+   relevant Task, thread, and blockers before recording authorized actions, dependencies, concise
+   progress notes, and verification evidence. Missing or invalid binding, lookup failure, or unavailable backend stops
+   affected tracking operations; report the configuration or access problem rather than using
+   another queue. Taskman has no atomic claim; coordinate ownership before concurrent work.
+   Follow decision 0009's assignment and operator-decision gates.
+   Update the indexed handoff with only the
    short-lived resume delta when the workstream remains unfinished; remove it when the workstream
    completes. Link both to canonical documents rather than storing durable information only in task
    comments, close reasons, or the handoff. Identify Taskman-level commitments for operator routing;

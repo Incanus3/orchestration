@@ -2,86 +2,132 @@
 
 ## Role and authority
 
-Taskman at `~/Projects/elixir/taskman` is the intended high-level, server-backed task system. It
-owns Projects, Lists, Tasks, human priority, and human-controlled lifecycle. Orca owns agent runtime
-and workspaces; `br` owns bounded repository execution. Agent Session integration and structured
-cross-system linkage remain deferred. See [decision 0002](../decisions/0002-system-of-record-boundaries.md).
+Taskman is a server-backed system of record for Projects, nested Lists, Tasks, relationships,
+and progress and verification evidence. It tracks repository work in registered clones; unbound repositories retain
+their existing tracker. Orca owns workspaces and agent runtime. Durable knowledge belongs in its
+canonical documentation rather than only in task records or comments.
 
-## Current implementation boundary
+[Decision 0002](../decisions/0002-system-of-record-boundaries.md) defines the system boundaries;
+[decision 0009](../decisions/0009-registered-repository-task-tracking.md) defines registered-repository
+routing and bounded agent authority. Project-specific registrations, migration inventories, task
+mappings, verification checkpoints and rollout state belong in the relevant workstream handoff,
+not this system profile.
 
-As reviewed on 2026-09-30, the checkout has an authenticated `/api/v1`, 0.2.0 CLI source, and a
-bundled agent skill. The source CLI can list, show, create, and update Projects, including their
-description, icon, and color; list, show, create, and rename nested Lists; and list, show, create,
-update, and move Tasks. Tasks
-support Project/List location, same-Project parent-child hierarchy, title, description, priority,
-optional due date-time, and explicit lifecycle changes. `tasks list` supports descendant inclusion,
-status filtering, and sorting. Task comments can be appended and read through the browser, API, and
-source CLI; the Task Activity tab currently shows the comment thread, not a history of Task edits.
-Directed cross-Project blocking links can be inspected, added, and removed, with cycle and
-parent-child direction validation. Moving a Task to Done with unresolved direct blockers requires
-confirmation or an explicit override. Global `tasks search` matches ID/title terms across Projects
-and all statuses, optionally limits to one Project, and returns up to 20 navigation summaries.
-Help, JSON output, Bash/Fish completions, onboarding, authenticated configuration, and skill
-installation are available. The full command inventory and evidence are in
-the [Taskman and `br` capability map](../research/taskman-br-capability-map.md).
+## Supported interface
 
-The source defines a supported agent-facing interface. Ordinary API commands require a running
-backend and API key. On 2026-09-30, `mix do escript.build + escript.install --force` rebuilt the
-generated, Git-ignored `./taskman` and replaced the PATH `taskman`. Both report 0.2.0, are byte
-identical, and pass help checks for search, blocking show/add/remove, and Done confirmation options.
-The installed skill was refreshed from the current bundle and verified identical through both
-agent projections, including blocking and search guidance. Verify connection and identity before
-operational writes. No authenticated API request was exercised in this refresh. Never use the browser
-UI or database as an agent-side substitute for the supported interface.
+The authenticated `/api/v1` and local `taskman` CLI are the supported agent interfaces. Inspect
+`taskman --help`, the relevant command help and the bundled `taskman-cli` skill for installed-version
+behavior. A version number alone does not establish feature parity. Ordinary resource commands
+require a running backend and API key; onboarding, completions and local context/recovery commands
+work offline. Do not substitute application database edits or browser automation for supported
+resource commands.
 
-## Operating contract
+The CLI supports Project list/show/create/update, nested List list/show/create/rename, and Task
+list/search/show/create/update/move/hierarchy. Tasks have descriptions, priority, optional local due
+date-time, lifecycle state, Project/List location and optional same-Project parentage. Task moves are within the owning Project; the CLI does not transfer Tasks across
+Projects or hosts. Comments are
+append-only discussion/evidence. Parentage and List organization are independent.
 
-- Use exact IDs from Taskman responses; do not infer a Project from the current directory. Projects
-  are name-only in the current design, without a primary-directory field.
-- For all Tasks in a Project, include descendants:
-  `taskman tasks list --project <id> --include-descendants --json`. The default lists only direct
-  Project or List Tasks.
-- Use `--json` for automation. Successful stdout contains one `data` envelope; failures and
-  diagnostics are on stderr. CLI status 7 means authentication is missing, rejected, or forbidden.
-- Inspect a resource before mutating it. Project priority and Task lifecycle decisions remain with
-  the operator unless explicitly delegated. Completion of agent work never marks a Task Done.
-- Read the Task or its thread before posting a comment. The source CLI provides
-  `tasks comments list/add --project <id> <task-id>` and `tasks show --include-comments`.
-  `--author-name` changes only the display label; authentication selects the posting account.
-  Comments record discussion and do not authorize lifecycle changes.
-- Search returns IDs and summaries, not full details. Use `tasks search <query> [--project <id>]`
-  to find a Task, then `tasks show --project <id> <task-id>` before mutation. It does not search
-  descriptions or comments and has no pagination or advanced filters.
-- In `tasks blocks add/remove --project <id> <task-id> --target <id>`, the named Task is the blocker
-  and `--project` is its Project; the target may belong to another Project. Inspect both endpoints
-  and verify the edge with `tasks blocking show`. Done confirmation and force override require
-  separate human lifecycle authority; the force option requires explicit override authority.
-- The source CLI has no Project/List/Task deletion or Agent Session commands. Blocking link removal
-  is implemented. Do not infer record deletion or Agent Session capabilities from
-  the product specification.
+Directed blocking relationships can be inspected, added and removed, including across Projects on
+the selected host. Validation rejects invalid directions and cycles. A Done request with unresolved
+direct blockers requires confirmation of the reviewed blocker set or an explicitly authorized
+case-specific override; rejection leaves the Task unchanged. Done and Will Not Do blockers are
+resolved. Comments and relationship changes do not implicitly change lifecycle state.
 
-## Intended use
+The [capability map](../research/taskman-br-capability-map.md) preserves dated interface comparisons
+with Beads. Refresh command help and relevant source before relying on capabilities absent from
+that historical inventory. The current CLI has no Project/List/Task deletion commands, Agent Session
+commands, computed ready queue or atomic claim.
 
-- outcomes whose importance extends beyond a short repository execution cycle, including
-  cross-repository and real-world commitments;
-- human priority and lifecycle decisions;
-- Project/List organization and Task work breakdown;
-- explicit prerequisites and future references to the bounded execution that supports a Task.
+## Hosts, credentials and repository context
 
-Do not use Taskman for every small implementation step, transient agent coordination, terminal or
-browser state, or automatic acceptance when an agent run ends.
+Configuration lives at `${XDG_CONFIG_HOME:-$HOME/.config}/taskman/config.json`. Register named
+hosts with `config hosts add NAME --url URL`; enter keys through the non-echoing
+`config hosts set-key NAME` prompt. Registration saves no key and selects no default. Use HTTPS
+for hosted servers. Never put credentials in command arguments, URLs, reports or tracked files.
+
+Host selection is explicit `--host`, clone binding, nonempty `TASKMAN_HOST`, then configured
+default. Unknown selected hosts refuse locally. Secret injection requires both `TASKMAN_API_KEY`
+and matching `TASKMAN_API_KEY_HOST`; incomplete/mismatched pairs refuse rather than falling back.
+`config show` reports effective context without exposing credentials; hosts list/show describe
+stored credential presence only.
+
+Inspect the Project before `repo bind --host NAME --project ID`. Bind validates authenticated
+Project access before saving host name and Project ID under Git's common metadata. Linked Git
+worktrees share this clone-local binding; independent clones configure themselves separately.
+Credentials remain in protected user configuration. Repository registration requires a Git working
+tree; non-Git folders and non-colocated Jujutsu workspaces do not gain bindings automatically.
+
+`repo show` is offline and establishes stored context/host registration, not server identity or
+Project existence. A valid binding selects Taskman for task tracking. A failed lookup, malformed or
+dangling binding, authentication failure or unavailable server is not an unbound result: stop
+affected tracking operations and never fall back to a second writable queue. Do not unbind or
+switch hosts merely to bypass failure. Migrated Beads stores remain read-only historical archives.
+
+Bound scoped commands inherit the Project when neither selector is supplied. Overriding bound
+context requires a complete `--host`/`--project` pair, even when values match; that pair also bypasses
+binding discovery for deliberate recovery. Unbound contexts require an explicit Project for scoped
+commands. A default host alone neither registers a repository nor supplies a default Project.
+
+Host management and `repo show/unbind` are offline. Removing a host clears its default but leaves
+clone references intact. Changing a host URL asserts continuity of the same logical backend and
+retains its key; a different backend needs a different host and explicit rebinding. Malformed
+binding recovery is deliberate offline unbind followed by authenticated bind, not automatic fallback.
+
+Legacy URL/key configuration is read as a virtual default host without writes. The first successful
+configuration mutation upgrades it to version 2, which old binaries cannot read; update binaries
+before mutating configuration. There is no automatic downgrade. Raw `--api-url`/`TASKMAN_API_URL`
+targeting and unqualified config set-url/set-key belong to the old interface.
+
+## Discovery, identity and evidence
+
+Use `--json` for automation and parse stdout only on status 0. Success is one `data` envelope;
+diagnostics and failed envelopes go to stderr. Exit categories are 2 invocation/configuration,
+3 API/domain, 4 connection, 5 server/contract, 6 skill installation and 7 authentication/forbidden.
+
+Use `tasks list --include-descendants --json` for the whole bound Project. Default queries cover
+only direct locations. Repeat `--status` for a union; omit it for all states. Use `--sort` and
+`--direction` together; Location sorting requires descendants. Pending eligibility requires
+inspection of `tasks blocking show` and no unresolved direct blockers. Discovery is not assignment,
+and In Progress does not establish exclusive ownership.
+
+Search matches ID/title terms, inherits the bound Project and caps navigation results at 20.
+Use `--all-projects` for a host-wide search; unbound search is global unless filtered. It does not
+search descriptions/comments or provide advanced filters/pagination. Inspect full Task details
+before mutation; never identify records by title or bare decimal ID across contexts.
+
+Qualify Task identity by host, Project and Task ID. A public handoff may intentionally use a Task
+ID relative to the registered Project plus an exact repository-qualified source marker. Resolve
+host/Project from the valid binding, inspect that exact Task and require the preserved marker to
+match before accepting the reference. Reject collisions or missing markers without guessing a
+new context. Cross-Project references stay explicitly qualified.
+
+Read the Task, its thread and blockers before writing evidence. Use comments list/add and
+show --include-comments; verify the returned comment and thread. The API key selects the posting
+account; `--author-name` is only a truthful display label. The Activity thread is not a history of
+Task edits. Evidence does not confer terminal acceptance or external-action authority.
+
+## Task-update authority and limits
+
+Explicit assignment to a nonterminal Task authorizes bounded updates within its agreed scope,
+evidence comments and explicit In Progress/In Review transitions after inspection. Done,
+Will Not Do, terminal reopening, blocker overrides, deletion and material scope/priority changes
+retain explicit operator decisions. Registration, runtime activity and passed checks grant no
+completion authority. Broader commitments and unassigned work need their own authorization.
+
+Keep transient coordination and runtime state outside Taskman. Coordinate ownership before
+parallel pickup; do not simulate an atomic claim with status changes. Imported source state and
+comments must be labeled as historical evidence rather than fresh acceptance. Cross-system imports
+need explicit source/target authority and qualified references; automatic completion propagation
+or two-way synchronization requires its own accepted contract.
 
 ## Open integration questions
 
-- Whether dependency-aware discovery and graph inspection are useful alongside the delivered
-  blocking links. Relates to is deferred beyond the MVP; Project/List/Task deletion with safeguards
-  is next in the product roadmap, but is not a prerequisite for the operator's proposed repository
-  tracking replacement. Multiple configured hosts and a clone-local binding shared across linked
-  worktrees are the next migration prerequisite; see the capability map's migration direction.
-- Which Taskman discovery, evidence, and assignment features are justified for high-level work; see
-  the [prioritized gaps](../research/taskman-br-capability-map.md#important-taskman-gaps-relative-to-br).
-- How Taskman Tasks should reference `br` issues and Orca workspaces or attempts with qualified
-  identifiers, without copying mutable state or propagating completion automatically. The
+- Whether real use justifies dependency-aware discovery, graph inspection or broader search.
+- Which assignment, claim and activity-history capabilities are warranted by observed coordination
+  failures; current comments and lifecycle states do not provide them.
+- How structured external references and agent-session links should reconcile identity without
+  copying mutable state or automatically accepting work; the
   [cross-system linkage proposal](../research/cross-system-linkage-metadata.md) remains provisional.
-- Which agent integration model will replace the superseded Auggie ACP direction. The Taskman
-  roadmap requires a separate design gate before implementation.
+- Agent Session integration requires a separate design; do not infer provider/runtime features
+  from the current repository context or CLI task interface.

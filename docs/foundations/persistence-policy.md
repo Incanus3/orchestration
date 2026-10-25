@@ -18,7 +18,7 @@ and what should happen next.
 | Accepted structural or process choice | `docs/decisions/` |
 | Source synthesis or unresolved question | `docs/research/` |
 | Short-lived workstream resume state | `docs/handoffs/<workstream>.md` |
-| Short-horizon executable work | Repository-local `br` issue |
+| Short-horizon repository work | Taskman Task in this repository's bound Project |
 | Long-running or real-world commitment | Taskman task, subject to operator authorization and a verified CLI/backend connection |
 | Raw reference or exploratory personal note | `~/Notes`, normally linked rather than copied |
 | Runtime workspace, terminal, or agent state | Orca |
@@ -27,7 +27,12 @@ and what should happen next.
 Short-horizon work is bounded to this repository and expected to complete within one session or a
 small sequence of sessions. A high-level commitment represents an outcome that remains meaningful
 beyond those execution steps, spans projects or real-world work, or needs human priority and lifecycle
-management. Taskman now exposes an authenticated CLI in its current checkout, but the installed
+management. [Decision 0009](../decisions/0009-registered-repository-task-tracking.md) makes Taskman
+authoritative for this repository's task records. Verify `taskman repo show --json`; missing or invalid
+bindings, failed lookup, or unavailable backends stop affected tracking operations. Report the
+configuration or access problem rather than using another queue. Explicit task assignment permits
+bounded updates, evidence comments and In Progress/In Review; terminal and material scope/priority
+decisions remain operator-controlled. Taskman exposes an authenticated CLI, but the installed
 executable and skill may lag behind it. Identifying a Taskman-level commitment is a routing decision,
 not authorization to create it or alter its lifecycle. Verify the intended backend and current
 interface before a write. When uncertain, propose the routing rather than silently duplicating the
@@ -39,13 +44,13 @@ Meaningful learnings, decisions, conclusions, guidance changes, evidence synthes
 other relevant information worth keeping beyond the current work must have clear canonical owners
 under `docs/`, outside `docs/handoffs/`. Information is worth keeping when it can materially affect
 future decisions, behavior, authority, verification, recovery, or resumption. This applies whether
-the information first appears in a conversation, plan, `br` issue, issue comment, handoff, command
+the information first appears in a conversation, plan, Taskman Task, evidence comment, handoff, command
 result, or implementation session. Root guidance and indexes may summarize or route to that owner,
 but they must not be the only place where the information is preserved.
 
 If no suitable owner exists, create one in the appropriate `docs/` category only when the
 information establishes a genuinely new responsibility; otherwise update the existing canonical
-document. Keep executable state in `br`, runtime state in Orca, raw sources in their owning source
+document. Keep task state in Taskman, runtime state in Orca, raw sources in their owning source
 library, and short-lived resume delta in `docs/handoffs/`. Those systems may link to durable
 information but do not replace its canonical documentation.
 
@@ -68,7 +73,8 @@ Before declaring material work complete:
    `docs/handoffs/`.
 2. Record a decision if accepted direction or ownership changed.
 3. Update every affected parent `INDEX.md`.
-4. Create or update `br` issues for bounded follow-up work and dependencies.
+4. Create or update bounded follow-up work in Taskman; observe assignment
+   and operator-decision boundaries from decision 0009.
 5. Update a workstream handoff when work will continue; remove it when the workstream is complete.
 6. Identify any Taskman-level commitment without silently creating one unless authorized.
 7. Record verification evidence and unresolved uncertainty.

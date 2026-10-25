@@ -3,6 +3,12 @@
 **Status:** Accepted  
 **Date:** 2026-07-31
 
+**Scope:** These conventions apply where Beads is the selected tracker. Registered repositories
+follow [decision 0009](0009-registered-repository-task-tracking.md), which supersedes these Beads
+execution conventions there. Migrated Beads stores are read-only historical archives; the instructions
+below do not authorize archive writes. Durable knowledge-capture requirements remain applicable
+with either tracker.
+
 ## Context
 
 The [session knowledge-capture v0 trial](../experiments/session-knowledge-capture-v0.md) used `br`

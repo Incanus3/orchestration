@@ -36,7 +36,7 @@ identifier or qualified external-reference contract existed.
 
 `br` 0.2.19 exposed exact string issue IDs and repository-local dependency and lifecycle state.
 Those IDs must be qualified by repository identity: an issue prefix alone is not a global namespace.
-`br` remains authoritative for execution state, not the high-level commitment or runtime attempt.
+`br` remains authoritative for task state, not the high-level commitment or runtime attempt.
 
 ### Orca
 
@@ -140,7 +140,7 @@ This preserves provenance without pretending that the target or its mutable stat
   validated, queryable contract and invites accidental edits.
 - **Reuse Orca's numeric generic issue link:** it cannot represent qualified string `br` IDs or
   distinguish Taskman instances.
-- **Synchronize completion automatically:** conflates runtime outcome, repository execution, and
+- **Synchronize completion automatically:** conflates runtime outcome, task status, and
   human acceptance.
 
 ## Required capability before implementation

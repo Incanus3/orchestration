@@ -14,14 +14,20 @@ context disappears.
 2. When resuming, resolve the named workstream through the
    [handoff workflow](session-handoffs.md) and follow its durable references.
 3. Follow only the documentation indexes relevant to the request.
-4. Inspect `br ready --json` and open the relevant issue when the work is already tracked.
+4. Resolve this repository's Taskman Project with `taskman repo show --json`. Missing or invalid
+   binding, failed lookup, authentication failure, or backend outage stops affected tracking
+   operations; report the configuration or access problem rather than using another queue.
+   Inspect Tasks with descendants and blockers, and read the relevant Task and thread when work
+   is already tracked. Taskman has no computed ready queue or atomic claim.
 5. Inspect the current workspace and version-control state before editing; distinguish pre-existing
    or user-owned changes from changes attributable to this task.
 6. State the intended outcome, material assumptions, human gates, and required evidence.
 
 ## 2. Bound the work
 
-Create or refine a `br` issue when work spans meaningful steps, dependencies, or sessions. A good
+Create or refine a Taskman Task when work spans meaningful steps, dependencies, or
+sessions, within the operator-authorized scope. [Decision 0009](../decisions/0009-registered-repository-task-tracking.md)
+defines authority to update Taskman task records. A good
 bounded task or delegated unit identifies the output, acceptance criteria, relevant context,
 permitted writes, forbidden actions, verification, and escalation rule.
 
@@ -49,7 +55,7 @@ beyond the current work and follow [the persistence policy](../foundations/persi
 
 1. update canonical knowledge and decisions;
 2. update affected indexes;
-3. update or create `br` follow-ups and dependency state;
+3. update or create authorized follow-up Tasks, dependencies, and evidence in Taskman;
 4. update the active handoff when work remains, or remove it when the workstream completes;
 5. record evidence and uncertainty;
 6. check modified authored artifacts for person-specific language and express authority through the
@@ -61,7 +67,9 @@ beyond the current work and follow [the persistence policy](../foundations/persi
    or land, and leave the target branch unchanged unless landing is separately authorized;
 9. summarize the achieved outcome and remaining next actions.
 
-Do not mark a Taskman commitment Done or promote an experimental process without the human checkpoint
+Assigned agents may explicitly move nonterminal work to In Progress or In Review and append
+evidence. Done/Will Not Do, terminal reopening, blocker overrides and material scope/priority
+changes retain explicit operator decisions. Do not promote an experimental process without the human checkpoint
 defined for it. Knowledge capture is internally triggered but manually executed as part of the work;
 it is not a scheduled loop. Treat technical readiness and authority to update shared target branches
 as separate questions, as required by [decision 0005](../decisions/0005-explicit-branch-landing.md).
@@ -69,5 +77,5 @@ as separate questions, as required by [decision 0005](../decisions/0005-explicit
 ## Recovery after interruption
 
 A resumed agent should be able to recover from the named handoff, its durable references, the current
-`br` issue, and freshly inspected workspace and version-control state. If those are insufficient,
+Taskman Task, thread, blockers, and freshly inspected workspace and version-control state. If those are insufficient,
 repair the missing persistence mechanism as part of closeout rather than relying on the prior conversation.

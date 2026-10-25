@@ -7,12 +7,12 @@ knowledge about the surrounding tools, defines workflows and loop contracts, rec
 experiments, and may own reusable skills, scripts, plugins, templates, and evaluators.
 
 It does not replace the systems it coordinates. The short boundary summary below routes work;
-[decision 0002](docs/decisions/0002-system-of-record-boundaries.md) is canonical for authority, and
+[decisions 0002](docs/decisions/0002-system-of-record-boundaries.md) and
+[0009](docs/decisions/0009-registered-repository-task-tracking.md) define authority and registered-repository routing;
 the indexed system profiles own current operational detail. Notes remains the source library,
-Taskman owns high-level commitments, `br` owns repository-local execution tasks, and
-Orca owns workspaces and agent runtime orchestration. Taskman has an authenticated CLI in its
-current checkout; consult its system profile for installed-version and access checks before routing
-work there. The Agents repository owns the
+Taskman tracks this repository's commitments, tasks, status, dependencies, progress, and verification
+evidence.
+Orca owns workspaces and agent runtime orchestration. Use the authenticated Taskman CLI; consult its system profile for capability and access checks. The Agents repository owns the
 global skillset manager, named skill collections, and their agent exposure state.
 
 ## Start here
@@ -22,7 +22,9 @@ global skillset manager, named skill collections, and their agent exposure state
    [docs/handoffs/INDEX.md](docs/handoffs/INDEX.md) before following its durable references.
 3. Read [docs/INDEX.md](docs/INDEX.md) and follow only the index relevant to the task.
 4. Read [tools/INDEX.md](tools/INDEX.md) before adding or changing executable tooling.
-5. When the request may relate to tracked work, inspect `br ready --json` and the relevant issue.
+5. Resolve this repository's Taskman Project with `taskman repo show --json` before tracking work.
+   Missing or invalid binding, failed lookup, authentication failure, or backend outage must stop
+   affected tracking operations. Report the configuration or access problem; do not use another queue.
 
 Do not load the whole knowledge base by default. Follow indexes to the smallest sufficient context.
 
@@ -42,18 +44,17 @@ a change to canonical practice. Use these meanings when applying persistence and
   from orientation and task bounding through verification and closeout.
 - Persist meaningful learnings, decisions, conclusions, guidance changes, and other relevant
   information worth keeping beyond the current work in their canonical owners under `docs/`,
-  outside `docs/handoffs/`. Reserve `br` for executable task state and handoffs for short-lived
+  outside `docs/handoffs/`. Reserve Taskman for task records and handoffs for short-lived
   resume delta; do not copy chat transcripts.
 - Treat meaningful new learning, decisions, research progress, and workflow or tooling changes as an
   implicit trigger for the [knowledge-capture workflow](docs/workflows/knowledge-capture.md). Run it
   as part of the current work without waiting for a separate request; it is not a scheduled loop.
 - Keep short-lived resume state in `docs/handoffs/`; treat it as an operational delta, not durable
   authority, and remove it when the workstream finishes.
-- Route follow-up work to `br`; identify higher-level or long-running commitments as Taskman-level.
-  Create or change Taskman commitments only with operator authorization and a verified current
+- Record authorized follow-up work and broader commitments in Taskman using a verified current
   CLI and backend, as described in its system profile.
 - Update a curated content directory's `INDEX.md` whenever its files or child directories change;
-  generated operational state such as `.git/`, `.beads/`, and `.doctor/` is exempt.
+  generated operational state is exempt.
 - Keep index entries to one grep-friendly line: link, purpose, and when to use it.
 - Prefer updating an existing canonical document over creating a competing one.
 - Mark superseded guidance explicitly and preserve important rationale in a decision record.
@@ -74,8 +75,17 @@ See [docs/workflows/delegation-and-verification.md](docs/workflows/delegation-an
 
 ## Work tracking and version control
 
-- Use the repository-local `br` workspace for session-scale tasks, dependencies, and evidence.
-- Run `br robot-docs guide` when detailed or current CLI procedure is needed.
+- Use Taskman to track repository work, status, dependencies, progress, and verification evidence
+  under decision 0009.
+  Read the Taskman CLI skill and system profile before operations. Keep endpoint names, Project IDs,
+  and credentials in local configuration rather than repository guidance.
+- Explicit assignment to a nonterminal Task permits bounded updates, evidence comments, and
+  In Progress/In Review transitions after reading its thread and blockers. Done/Will Not Do,
+  reopening, blocker overrides, and material scope or priority changes require operator decisions.
+- Taskman has no atomic claim; coordinate ownership before concurrent work. A status transition
+  does not establish exclusive ownership.
+- Import preserves source history and recorded state; it grants no execution, reopening, completion,
+  priority, or scope authority. Read the current Task, thread, blockers, and operator authorization.
 - Before the first version-control operation, run `but status --json`. If it identifies a
   workspace, use `but` for version-control operations. Otherwise use Jujutsu when `.jj/` exists,
   and Git only as the fallback.
