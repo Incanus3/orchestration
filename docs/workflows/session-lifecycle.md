@@ -79,3 +79,21 @@ as separate questions, as required by [decision 0005](../decisions/0005-explicit
 A resumed agent should be able to recover from the named handoff, its durable references, the current
 Taskman Task, thread, blockers, and freshly inspected workspace and version-control state. If those are insufficient,
 repair the missing persistence mechanism as part of closeout rather than relying on the prior conversation.
+
+## Codex compaction reminder
+
+The global Codex `SessionStart` hook matches `^compact$` and reads
+`~/.agents/after-compaction.txt` into developer context before the next model request.
+It applies to root-session compaction, including automatic compaction during a turn.
+
+The reminder asks the agent to recover the objective, constraints, current state and pending
+decisions from authoritative sources and existing checkpoints before continuing. Missing context
+is not evidence of completion or authorization. Avoid repeating completed work. The reminder
+supplements durable checkpoints; it cannot recover information that was never persisted.
+
+The version-controlled reminder lives at `~/.agents/after-compaction.txt`.
+`~/.agents/hooks.json` provides a compaction-only example; merge it into the live
+`~/.codex/hooks.json` rather than replacing existing integrations. The hook command is
+`cat "$HOME/.agents/after-compaction.txt"` with a five-second timeout. After changing the
+command, re-establish its trust and verify that existing hooks remain enabled and trusted.
+See the [official hook reference](https://learn.chatgpt.com/docs/hooks#sessionstart).
